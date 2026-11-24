@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — video produkcija, dron i web
 
-## Getting Started
+Portfolio sajt na srpskom za snimatelja i dron operatera, napravljen u Next.js
+App Router-u.
 
-First, run the development server:
+## Pokretanje
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Otvori [http://localhost:3000](http://localhost:3000). Za proveru pre objave:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stranice
 
-## Learn More
+- `/` — početna stranica sa showreel mestom i karticama usluga
+- `/portfolio` — primeri radova i filter po kategorijama
+- `/usluge` — snimanje, dron, Reels i web paket
+- `/o-meni` — biografija, iskustvo, oprema i veštine
+- `/kontakt` — kontakt forma i linkovi ka društvenim mrežama
 
-To learn more about Next.js, take a look at the following resources:
+## Lični podaci i mediji
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pre objave zameni probne podatke:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/lib/site-data.ts` — ime, email primaoca forme, Instagram i WhatsApp linkovi,
+  video putanje, opisi usluga i portfolio stavke
+- `src/app/layout.tsx` — SEO opis sajta
+- `src/app/o-meni/page.tsx` — biografiju i detalje o opremi
 
-## Deploy on Vercel
+Dodaj svoje fajlove u `public/media/`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `showreel.mp4` — pozadinski video na početnoj stranici; po dodavanju upiši
+  `"/media/showreel.mp4"` u `profile.showreelVideo` u `src/lib/site-data.ts`
+- `showreel-poster.svg` — poster dok se video učitava; zameni ga svojom slikom
+- `previews/snimanje.mp4`, `previews/dron.mp4`, `previews/reels.mp4`,
+  `previews/web.mp4` — kratki preview snimci koji se puštaju pri hover-u na
+  kartici usluge (samo uređaji sa pokazivačem)
+- `portret.jpg` — fotografija na stranici „O meni“
+- `services/` — zameni postojeće SVG placeholder ilustracije svojim slikama
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Za stvarne radove zameni stavke u `portfolioWorks` u
+`src/lib/site-data.ts` i dodaj njihove slike/postere pod `public/media/`.
+Portfolio ilustracije su demonstracioni placeholderi, nisu stvarni projekti.
+
+Kontakt forma koristi `mailto:` i otvara podrazumevanu email aplikaciju
+posetioca; za slanje bez email aplikacije potrebna je povezana serverska forma ili
+servis za prijem poruka.

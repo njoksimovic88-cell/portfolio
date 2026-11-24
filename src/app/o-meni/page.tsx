@@ -1,0 +1,105 @@
+import Link from "next/link";
+import { profile } from "@/lib/site-data";
+
+export const metadata = {
+  title: "O meni | Snimatelj i dron operater",
+  description:
+    "Upoznaj snimatelja i dron operatera sa više od 12 godina iskustva na televiziji i u video produkciji.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="page-wrap page-heading">
+          <p className="eyebrow">Iskustvo sa terena. Fokus na rezultat.</p>
+          <h1>
+            Iza kamere<span className="text-muted">.</span>
+          </h1>
+        </div>
+      </section>
+      <section className="section">
+        <div className="page-wrap about-layout">
+          <div className="about-photo-slot">
+            <span aria-hidden="true" className="about-photo-slot__icon">
+              +
+            </span>
+            <strong>Ovde dodaj svoju fotografiju</strong>
+            <span>/public/media/portret.jpg</span>
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow">O meni</p>
+            <p>
+              Ja sam <strong>{profile.name}</strong> — snimatelj i dron operater
+              sa više od 12 godina iskustva u televizijskoj produkciji. Radio
+              sam na projektima za Pink, RTS i Tanjug, gde sam naučio da brzo
+              pronađem priču i uhvatim kadar koji prenosi suštinu.
+            </p>
+            <p>
+              Danas to iskustvo koristim da pomognem firmama, salonima i
+              lokalnim biznisima da se predstave jasno i profesionalno — kroz
+              video, kratke formate i landing stranice napravljene oko njihove
+              ponude.
+            </p>
+            <div aria-label="Televizijsko iskustvo" className="experience-list">
+              <div className="experience-list__item">
+                <strong>12+ godina</strong>
+                <span>iza kamere</span>
+              </div>
+              <div className="experience-list__item">
+                <strong>Pink · RTS</strong>
+                <span>televizijsko iskustvo</span>
+              </div>
+              <div className="experience-list__item">
+                <strong>Tanjug</strong>
+                <span>televizijsko iskustvo</span>
+              </div>
+            </div>
+            <div className="skill-groups">
+              <div className="skill-group">
+                <h2>Veštine</h2>
+                <div className="skill-tags">
+                  {[
+                    "Snimanje",
+                    "Dron",
+                    "Montaža",
+                    "Meta Ads",
+                    "Google Analytics",
+                  ].map((skill) => (
+                    <span className="skill-tag" key={skill}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="skill-group">
+                <h2>Oprema</h2>
+                <div className="skill-tags">
+                  {["Video kamera", "Dron", "Audio oprema"].map((item) => (
+                    <span className="skill-tag" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                <p className="form-hint">
+                  Konkretne modele opreme dodaj kada budeš spreman.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="intro-band">
+        <div className="page-wrap intro-band__inner">
+          <p className="eyebrow">Imaš ideju?</p>
+          <p className="intro-band__statement">
+            Hajde da napravimo nešto što će ljudi <span>zapamtiti.</span>
+          </p>
+          <Link className="button button--accent" href="/kontakt">
+            Razgovarajmo <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}

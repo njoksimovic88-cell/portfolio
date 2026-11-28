@@ -6,15 +6,15 @@
       <stop offset="1" stop-color="#100f0d"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ff744f"/>
-      <stop offset="1" stop-color="#ff744f" stop-opacity=".06"/>
+      <stop stop-color="#b9472b"/>
+      <stop offset="1" stop-color="#b9472b" stop-opacity=".06"/>
     </linearGradient>
   </defs>
   <path fill="url(#bg)" d="M0 0h900v1000H0z"/>
   <path fill="#171410" d="M0 680 194 430l163 154 170-247 134 137 124-96 115 131v491H0z"/>
   <path fill="#222019" d="m281 1000 228-362 184 167 119-150 188 138v207z"/>
   <rect x="270" y="158" width="360" height="641" rx="34" stroke="url(#accent)" stroke-width="3"/>
-  <path fill="#ff744f" d="m425 399 116 69-116 69z"/>
+  <path fill="#b9472b" d="m425 399 116 69-116 69z"/>
   <path stroke="#fff" stroke-opacity=".22" d="M298 212h304M298 736h304"/>
-  <path stroke="#ff744f" stroke-opacity=".45" d="M320 827h260"/>
+  <path stroke="#b9472b" stroke-opacity=".45" d="M320 827h260"/>
 </svg>

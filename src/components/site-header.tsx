@@ -26,7 +26,7 @@ export default function SiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           <span aria-hidden="true" className="wordmark__mark">
-            IP
+            NJ
           </span>
           <span>{profile.name}</span>
         </Link>

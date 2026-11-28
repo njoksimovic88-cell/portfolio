@@ -11,8 +11,8 @@
 - React 19.3.0, Tailwind CSS 4 i ESLint.
 - Glavne rute: `/`, `/portfolio`, `/usluge`, `/o-meni` i `/kontakt`.
 - Glavni UI fajlovi su u `src/components/`; tekstovi, kategorije i primeri radova su u `src/lib/site-data.ts`; globalni stilovi su u `src/app/globals.css`.
-- Korisnički mediji se dodaju pod `public/media/`; postojeći SVG-ovi su samo vizuelni placeholderi.
-- Vizuelni stil: krem pozadina `#fffbe6`, tamna tipografija i koralno-narandžasti akcent `#ff744f`; sve sekcije dele istu svetlu paletu, uz diskretne filmske detalje.
+- Korisnički mediji se dodaju pod `public/media/`, fotografije pod `public/images/`, a video-snimci pod `public/videos/`; postojeći SVG-ovi su samo vizuelni placeholderi.
+- Vizuelni stil: filmska tamna pozadina `#111210`, topla svetla tipografija `#f1ede4` i bakarno-terakota akcent `#d56b46`; sekcije koriste nijanse ugljeno-sive uz diskretne filmske detalje.
 
 ## Komande
 - `npm run dev` — pokretanje razvojnog servera na `http://localhost:3000`.

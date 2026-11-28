@@ -21,6 +21,8 @@ npm run build
 
 - `/` — početna stranica sa showreel mestom i karticama usluga
 - `/portfolio` — primeri radova i filter po kategorijama
+- `/portfolio/miris-kuhinje` — detaljna stranica pilot kulinarske emisije
+- `/portfolio/ada-ciganlija` — galerija fotografija snimljenih dronom
 - `/usluge` — snimanje, dron, Reels i web paket
 - `/o-meni` — biografija, iskustvo, oprema i veštine
 - `/kontakt` — kontakt forma i linkovi ka društvenim mrežama
@@ -44,6 +46,14 @@ Dodaj svoje fajlove u `public/media/`:
   kartici usluge (samo uređaji sa pokazivačem)
 - `portret.jpg` — fotografija na stranici „O meni“
 - `services/` — zameni postojeće SVG placeholder ilustracije svojim slikama
+
+Video projekta „Miris kuhinje“ i njegov poster nalaze se u `public/videos/`.
+Kartični preview se pokreće pri hover-u mišem, dok detaljna stranica koristi
+glavni video sa kontrolama i bez automatskog puštanja.
+
+Fotografije projekta „Ada Ciganlija iz vazduha“ nalaze se u `public/images/`;
+originalne fotografije se čuvaju odvojeno od optimizovanih JPG kopija koje
+koristi sajt.
 
 Za stvarne radove zameni stavke u `portfolioWorks` u
 `src/lib/site-data.ts` i dodaj njihove slike/postere pod `public/media/`.

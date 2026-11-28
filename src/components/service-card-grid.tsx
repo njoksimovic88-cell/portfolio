@@ -38,7 +38,10 @@ export default function ServiceCardGrid({
         >
           <div className="service-card__media">
             <Image
-              alt={`Ilustrativni vizuelni placeholder za uslugu ${service.title}`}
+              alt={
+                service.imageAlt ??
+                `Ilustrativni vizuelni placeholder za uslugu ${service.title}`
+              }
               fill
               loading={index === 0 ? "eager" : "lazy"}
               sizes="(max-width: 680px) 46vw, (max-width: 900px) 45vw, 24vw"

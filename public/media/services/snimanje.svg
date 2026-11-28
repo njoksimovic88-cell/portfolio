@@ -6,16 +6,16 @@
       <stop offset="1" stop-color="#10110e"/>
     </linearGradient>
     <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(575 570 -490 495 303 340)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ff744f" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#ff744f" stop-opacity="0"/>
+      <stop stop-color="#b9472b" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#b9472b" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <path fill="url(#bg)" d="M0 0h900v1000H0z"/>
   <path fill="url(#light)" d="M0 0h900v1000H0z"/>
   <path fill="#141610" d="M0 676 177 496l116 96 181-228 195 179 110-101 121 127v431H0z"/>
   <path fill="#202318" d="m380 1000 193-318 137 112 82-120 108 105v221z"/>
-  <circle cx="630" cy="310" r="114" stroke="#ff744f" stroke-opacity=".55" stroke-width="2"/>
-  <circle cx="630" cy="310" r="77" stroke="#ff744f" stroke-opacity=".28"/>
-  <circle cx="630" cy="310" r="11" fill="#ff744f" fill-opacity=".78"/>
+  <circle cx="630" cy="310" r="114" stroke="#b9472b" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="630" cy="310" r="77" stroke="#b9472b" stroke-opacity=".28"/>
+  <circle cx="630" cy="310" r="11" fill="#b9472b" fill-opacity=".78"/>
   <path stroke="#fff" stroke-opacity=".18" d="M56 56h788v888H56z"/>
 </svg>

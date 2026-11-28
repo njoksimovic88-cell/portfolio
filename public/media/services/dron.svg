@@ -6,17 +6,17 @@
       <stop offset="1" stop-color="#0b0e0c"/>
     </linearGradient>
     <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ff744f" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#ff744f" stop-opacity="0"/>
+      <stop stop-color="#b9472b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#b9472b" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <path fill="url(#bg)" d="M0 0h900v1000H0z"/>
-  <circle cx="660" cy="232" r="136" fill="#ff744f" fill-opacity=".08"/>
+  <circle cx="660" cy="232" r="136" fill="#b9472b" fill-opacity=".08"/>
   <path fill="#101512" d="M0 630 164 480l161 91 169-227 199 176 115-103 92 105v478H0z"/>
   <path fill="#172019" d="m0 791 230-192 142 122 222-245 159 137 147-113v500H0z"/>
   <path stroke="url(#line)" stroke-width="2" d="m0 630 164-150 161 91 169-227 199 176 115-103 92 105"/>
-  <path stroke="#ff744f" stroke-opacity=".65" d="M310 245h280m-140-140v280"/>
-  <circle cx="450" cy="245" r="45" stroke="#ff744f" stroke-opacity=".65"/>
-  <circle cx="450" cy="245" r="7" fill="#ff744f"/>
+  <path stroke="#b9472b" stroke-opacity=".65" d="M310 245h280m-140-140v280"/>
+  <circle cx="450" cy="245" r="45" stroke="#b9472b" stroke-opacity=".65"/>
+  <circle cx="450" cy="245" r="7" fill="#b9472b"/>
   <path stroke="#fff" stroke-opacity=".17" d="M56 56h788v888H56z"/>
 </svg>

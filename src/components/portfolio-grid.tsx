@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import {
   categoryLabels,
   type PortfolioWork,
@@ -26,6 +27,7 @@ export default function PortfolioGrid({
   works: PortfolioWork[];
 }) {
   const [filter, setFilter] = useState<ServiceCategory | "sve">("sve");
+  const [activePreview, setActivePreview] = useState<string | null>(null);
 
   useEffect(() => {
     function syncHash() {
@@ -53,6 +55,43 @@ export default function PortfolioGrid({
   const visibleWorks =
     filter === "sve" ? works : works.filter((work) => work.category === filter);
 
+  // Telefoni nemaju hover: tamo se preview pušta kad je kartica
+  // (bar 60%) na ekranu — uvek samo jedan, onaj koji se najviše vidi.
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (
+      !grid ||
+      !window.matchMedia("(hover: none)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const ratios = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const title = (entry.target as HTMLElement).dataset.preview;
+          if (title) ratios.set(title, entry.intersectionRatio);
+        }
+        let best: string | null = null;
+        let bestRatio = 0.6;
+        for (const [title, ratio] of ratios) {
+          if (ratio >= bestRatio) {
+            best = title;
+            bestRatio = ratio;
+          }
+        }
+        setActivePreview(best);
+      },
+      { threshold: [0, 0.6, 0.8, 1] },
+    );
+    grid
+      .querySelectorAll<HTMLElement>("[data-preview]")
+      .forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [filter]);
+
   return (
     <>
       <div aria-label="Filter radova po kategoriji" className="filter-list">
@@ -68,18 +107,61 @@ export default function PortfolioGrid({
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="work-grid">
+      <div aria-live="polite" className="work-grid" ref={gridRef}>
         {visibleWorks.map((work) => (
-          <article className="work-card" key={work.title}>
+          <article
+            className="work-card"
+            data-preview={work.previewVideo ? work.title : undefined}
+            key={work.title}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && work.previewVideo) {
+                setActivePreview(work.title);
+              }
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") setActivePreview(null);
+            }}
+          >
             <div className="work-card__media">
               <Image
-                alt={`Ilustrativni placeholder za rad: ${work.title}`}
+                alt={
+                  work.imageAlt ??
+                  `Ilustrativni placeholder za rad: ${work.title}`
+                }
                 fill
                 sizes="(max-width: 680px) 100vw, 50vw"
                 src={work.image}
               />
+              {work.previewVideo && activePreview === work.title ? (
+                <video
+                  aria-hidden="true"
+                  autoPlay
+                  className="work-card__preview-video"
+                  loop
+                  muted
+                  playsInline
+                  poster={work.image}
+                  preload="none"
+                  src={work.previewVideo}
+                />
+              ) : null}
+              {work.detailHref ? (
+                <Link
+                  aria-label={`Otvori projekat ${work.title}`}
+                  className="work-card__media-link"
+                  href={work.detailHref}
+                />
+              ) : work.externalHref ? (
+                <a
+                  aria-label={`Otvori projekat ${work.title} (novi tab)`}
+                  className="work-card__media-link"
+                  href={work.externalHref}
+                  rel="noreferrer"
+                  target="_blank"
+                />
+              ) : null}
               <span className="work-card__kind">{work.kind}</span>
-              {work.kind !== "fotografija" ? (
+              {work.kind === "video" && activePreview !== work.title ? (
                 <span aria-hidden="true" className="work-card__play">
                   ▷
                 </span>

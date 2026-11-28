@@ -46,11 +46,16 @@ export default function Home() {
             <Link className="button button--outline" href="/kontakt">
               Kontakt
             </Link>
+            <a className="button button--outline" download href={profile.cvUrl}>
+              Preuzmi CV <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <div className="hero__meta">
             <span>12+ godina iza kamere</span>
             <span className="hero__meta-separator" />
-            <span>Pink · RTS · Tanjug</span>
+            <span>30.000+ sati snimanja</span>
+            <span className="hero__meta-separator" />
+            <span>4 TV kuće</span>
           </div>
         </div>
         <a className="hero__scroll" href="#usluge">
@@ -113,9 +118,11 @@ export default function Home() {
               <span className="text-muted">Preduzetnički pristup.</span>
             </h2>
             <p>
-              Više od 12 godina radim u televizijskoj produkciji, između ostalog
-              za Pink, RTS i Tanjug. Danas to iskustvo donosim brendovima,
-              salonima i lokalnim biznisima kojima treba sadržaj sa svrhom.
+              Više od 12 godina i preko 30.000 sati snimanja u četiri
+              televizijske kuće: informativni, dokumentarni i sportski program,
+              uključenja uživo iz zemlje i inostranstva. Danas to iskustvo
+              donosim brendovima, salonima i lokalnim biznisima kojima treba
+              sadržaj sa svrhom.
             </p>
             <Link className="text-link" href="/o-meni">
               Upoznaj me <span aria-hidden="true">↗</span>

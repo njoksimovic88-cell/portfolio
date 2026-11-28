@@ -7,7 +7,7 @@ export default function SiteFooter() {
       <div className="site-footer__inner">
         <Link className="wordmark" href="/">
           <span aria-hidden="true" className="wordmark__mark">
-            IP
+            NJ
           </span>
           <span>{profile.name}</span>
         </Link>

@@ -4,7 +4,7 @@ import { profile } from "@/lib/site-data";
 export const metadata = {
   title: "O meni | Snimatelj i dron operater",
   description:
-    "Upoznaj snimatelja i dron operatera sa više od 12 godina iskustva na televiziji i u video produkciji.",
+    "Upoznaj snimatelja i dron operatera sa više od 12 godina i 30.000+ sati snimanja na televiziji i u video produkciji.",
 };
 
 export default function AboutPage() {
@@ -31,15 +31,23 @@ export default function AboutPage() {
             <p className="eyebrow">O meni</p>
             <p>
               Ja sam <strong>{profile.name}</strong> — snimatelj i dron operater
-              sa više od 12 godina iskustva u televizijskoj produkciji. Radio
-              sam na projektima za Pink, RTS i Tanjug, gde sam naučio da brzo
-              pronađem priču i uhvatim kadar koji prenosi suštinu.
+              sa više od 12 godina i preko 30.000 sati snimanja u četiri
+              televizijske kuće. Radio sam informativni, dokumentarni i sportski
+              program, uključujući uključenja uživo iz zemlje i inostranstva.
+              Tamo sam naučio da brzo pronađem priču i uhvatim kadar koji
+              prenosi suštinu.
             </p>
             <p>
               Danas to iskustvo koristim da pomognem firmama, salonima i
               lokalnim biznisima da se predstave jasno i profesionalno — kroz
               video, kratke formate i landing stranice napravljene oko njihove
-              ponude.
+              ponude. Radim i podkaste: postavku i snimanje sa više kamera, ton
+              i montažu duge forme.
+            </p>
+            <p>
+              <a download href={profile.cvUrl}>
+                Preuzmi CV (PDF) ↓
+              </a>
             </p>
             <div aria-label="Televizijsko iskustvo" className="experience-list">
               <div className="experience-list__item">
@@ -47,12 +55,12 @@ export default function AboutPage() {
                 <span>iza kamere</span>
               </div>
               <div className="experience-list__item">
-                <strong>Pink · RTS</strong>
-                <span>televizijsko iskustvo</span>
+                <strong>30.000+ sati</strong>
+                <span>snimanja</span>
               </div>
               <div className="experience-list__item">
-                <strong>Tanjug</strong>
-                <span>televizijsko iskustvo</span>
+                <strong>4 TV kuće</strong>
+                <span>informativa, dokumentarni, sport</span>
               </div>
             </div>
             <div className="skill-groups">
@@ -62,9 +70,17 @@ export default function AboutPage() {
                   {[
                     "Snimanje",
                     "Dron",
-                    "Montaža",
+                    "Vertikalni video",
+                    "Montaža — CapCut",
+                    "Photoshop",
+                    "Canva",
+                    "HeyGen",
+                    "ElevenLabs",
+                    "ChatGPT i Claude",
+                    "Landing stranice",
                     "Meta Ads",
                     "Google Analytics",
+                    "Meta piksel",
                   ].map((skill) => (
                     <span className="skill-tag" key={skill}>
                       {skill}

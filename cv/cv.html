@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Nemanja Joksimović — CV</title>
+<!-- Izvor za public/cv/Nemanja-Joksimovic-CV.pdf. Posle izmene: npm run cv -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  @page { size: A4; margin: 16mm 17mm 15mm; }
+  :root { --ink:#1f1b1c; --muted:#6d6366; --rule:#dedad8; --accent:#8a2c3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; color:var(--ink); font:10.4pt/1.55 "Source Serif 4", Georgia, serif; }
+  h1, h2, h3, .sans { font-family: Inter, Arial, sans-serif; }
+  a { color: var(--accent); }
+
+  header { display:flex; gap:18px; align-items:center; padding-bottom:14px; border-bottom:2px solid var(--ink); }
+  header img { width:84px; height:84px; border-radius:50%; object-fit:cover; flex:none; }
+  h1 { font-size:25pt; font-weight:700; letter-spacing:-.02em; line-height:1.05; margin:0; }
+  .role { font-size:10.5pt; color:var(--muted); margin:4px 0 0; }
+  .meta { display:flex; flex-wrap:wrap; gap:2px 16px; margin-top:6px; font-size:9pt; color:var(--muted); }
+  .meta a { color:inherit; text-decoration:none; }
+
+  section { padding:13px 0 12px; border-bottom:1px solid var(--rule); }
+  section:last-child { border-bottom:0; }
+  h2 { font-size:8.6pt; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  h3 { font-size:10.6pt; font-weight:600; margin:0 0 3px; }
+  .job + .job { margin-top:10px; }
+  h3 small { font-weight:400; font-size:8.8pt; color:var(--muted); margin-left:6px; }
+  p { margin:0 0 6px; }
+  ul { margin:0; padding-left:16px; }
+  li { margin:0 0 2px; }
+  .job, li { break-inside: avoid; }
+
+  .skills { display:grid; grid-template-columns:1fr auto; }
+  .skills span:nth-child(1) { padding-right:24px; }
+  .skills > div { display:contents; }
+  .skills span { padding:4px 0; border-bottom:1px solid var(--rule); }
+  .skills span:nth-child(2) { font-family:Inter, Arial, sans-serif; font-size:8.8pt; color:var(--muted); text-align:right; }
+  .skills > div:last-child span { border-bottom:0; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="portret.jpg" alt="Nemanja Joksimović">
+  <div>
+    <h1>Nemanja Joksimović</h1>
+    <p class="role sans">Snimatelj i dron operater · Video produkcija i AI sadržaj · 12+ godina · 30.000+ sati snimanja</p>
+    <div class="meta sans">
+      <span>38 godina (1988)</span>
+      <span>Beograd</span>
+      <a href="tel:+381641113523">064 111 3523</a>
+      <a href="mailto:njoksimovic88@gmail.com">njoksimovic88@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>Profil</h2>
+  <p>Snimatelj sa preko 12 godina iskustva i više od 30.000 sati snimanja u četiri televizijske kuće: informativni, dokumentarni i sportski program, uključenja uživo iz zemlje i inostranstva. Navikao sam na svakodnevne rokove, teren i rad sa ljudima pred kamerom, od kratke izjave do celog snimajućeg dana.</p>
+  <p>Pored televizije radim komercijalni sadržaj: kulinarsku emisiju, podkaste, brend aktivacije i promotivne video materijale, u dugoj i u vertikalnoj formi za društvene mreže. Snimam, montiram i objavljujem sam, od ideje do gotovog snimka. U svakodnevnom radu koristim AI alate za scenarije, tekstove objava, AI video i izradu landing stranica.</p>
+</section>
+
+<section>
+  <h2>Radno iskustvo</h2>
+
+  <div class="job">
+    <h3>Snimatelj i dron operater <small>četiri televizijske kuće · 12+ godina · 30.000+ sati snimanja</small></h3>
+    <ul>
+      <li>Snimanje u informativnom programu: izjave, intervjui, javljanja, reportaže i događaji, uz dnevne rokove.</li>
+      <li>Uključenja uživo iz zemlje i inostranstva.</li>
+      <li>Dokumentarni i sportski program.</li>
+      <li>Rad na terenu u svim uslovima, od zatvorenog prostora sa slabim svetlom do snimanja u pokretu.</li>
+      <li>Vođenje sagovornika kroz snimanje, uključujući ljude koji prvi put stoje pred kamerom.</li>
+      <li>Snimanje dronom: pogledi iz vazduha, prilazi objektima i panorame.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <h3>Komercijalni i event video <small>brendovi i događaji</small></h3>
+    <ul>
+      <li><b>„Miris kuhinje“ — pilot kulinarske emisije:</b> snimanje cele epizode u studijskoj kuhinji, od pripreme i krupnih planova do plasiranja glavnog jela i dezerta, uz vođenje voditelja kroz snimanje.</li>
+      <li><b>Beogradski maraton — graviranje medalja (Powerade / TechnoGroup):</b> brend aktivacija na terenu, od učesnika i štanda do krupnog plana medalje.</li>
+      <li><b>Yettel:</b> brendirani video sa voditeljkom, grafikom i tekstom na ekranu.</li>
+      <li><b>Naučno-tehnološki park Beograd (Rising Stars):</b> pokrivanje konferencije, izlaganja i panela, uz snimke dronom.</li>
+      <li><b>AI UGC video reklama:</b> scenario, AI naracija u ElevenLabs-u i avatar u HeyGen-u, spojeno u uspravnu reklamu za Reels i TikTok.</li>
+      <li><b>Podkasti:</b> postavka i snimanje sa više kamera, ton i montaža duge forme.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <h3>Sadržaj za mreže i landing stranice <small>saradnja sa manjim klijentima</small></h3>
+    <ul>
+      <li>Snimanje i montaža vertikalnog videa (Reels, TikTok) za ugostiteljstvo i usluge.</li>
+      <li>Uređivanje Instagram profila: opis, istaknute priče, plan objava.</li>
+      <li><b>Lacroma Beauty:</b> landing stranica sa uslugama, cenama, galerijom i zakazivanjem, uz Google Analytics i Meta piksel koji prate zakazivanje, poziv i odlazak na Instagram.</li>
+      <li><b>Mount Inn Devetka, Zlatibor:</b> stranica za smeštaj, sa ponudom i kontaktom.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page-break">
+  <h2>Veštine</h2>
+  <div class="skills">
+    <div><span>Snimanje kamerom (TV, teren, intervju, događaj)</span><span>Napredno, 12+ godina</span></div>
+    <div><span>Dron</span><span>Operater</span></div>
+    <div><span>Vertikalni video za mreže (Reels, TikTok, Shorts)</span><span>Napredno</span></div>
+    <div><span>Montaža videa — CapCut</span><span>Napredno</span></div>
+    <div><span>Obrada fotografija — Photoshop</span><span>Napredno</span></div>
+    <div><span>Grafika i objave — Canva</span><span>Napredno</span></div>
+    <div><span>AI video i glas — HeyGen, ElevenLabs, Dreamina</span><span>Koristim</span></div>
+    <div><span>AI alati (ChatGPT, Claude) za scenarije, tekstove i analizu</span><span>Koristim svakodnevno</span></div>
+    <div><span>Izrada landing stranica uz AI alate</span><span>Koristim svakodnevno</span></div>
+    <div><span>Vođenje Instagram i TikTok profila</span><span>Manji klijenti</span></div>
+    <div><span>Plaćene kampanje — Meta Ads</span><span>Postavljanje i optimizacija</span></div>
+    <div><span>Google Analytics i Meta piksel</span><span>Postavljam, praćenje događaja</span></div>
+    <div><span>Google Business profil, Search Console, SEO</span><span>Osnovno, aktivno učim</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Obrazovanje i ostalo</h2>
+  <ul>
+    <li>Fakultet za sport i fizičko vaspitanje</li>
+    <li>Vozačka dozvola: C kategorija</li>
+    <li>Engleski jezik: osnovno</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Primeri radova</h2>
+  <ul>
+    <li><a href="https://drive.google.com/file/d/1_ZTxHRcICphD529BLi8SshP_yB_IHyMz/view">„Miris kuhinje“ — pilot kulinarske emisije</a></li>
+    <li><a href="https://drive.google.com/file/d/1m-DAZ9acHcL33CN_mrAA83_UI9u6_UGu/view">Beogradski maraton — graviranje medalja</a></li>
+    <li><a href="https://drive.google.com/file/d/1wy-krGJ4LUlxaAp0SzUujGO14jKtreFB/view">Yettel — brendirani video</a></li>
+    <li><a href="https://drive.google.com/file/d/1Q1vB2X9IjsOpoFzkcfhvusCbr5XQx64x/view">Naučno-tehnološki park Beograd — konferencija i dron</a></li>
+    <li><a href="https://lacroma-beauty.netlify.app">Lacroma Beauty — landing stranica</a></li>
+  </ul>
+</section>
+
+</body>
+</html>

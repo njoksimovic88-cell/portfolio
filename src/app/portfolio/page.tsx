@@ -27,9 +27,8 @@ export default function PortfolioPage() {
         <div className="page-wrap">
           <PortfolioGrid works={portfolioWorks} />
           <p className="work-note">
-            Kartice i vizuali na ovoj stranici su privremeni demonstracioni
-            primeri — zameni ih svojim projektima, fotografijama i video
-            snimcima pre objave sajta.
+            Snimci sa Google Drive-a i landing stranice otvaraju se u novom
+            tabu.
           </p>
           <Link className="text-link" href="/kontakt">
             Imaš projekat na umu? <span aria-hidden="true">↗</span>

@@ -35,6 +35,11 @@ export default function ContactPage() {
               Popuni formular ili mi se javi direktno. Kratak opis projekta je
               sasvim dovoljan za početak.
             </p>
+            <div className="contact-details">
+              <a href={profile.phoneHref}>{profile.phone}</a>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <span>Beograd</span>
+            </div>
             <div className="contact-links">
               <a
                 className="contact-link"
@@ -44,18 +49,18 @@ export default function ContactPage() {
               >
                 WhatsApp <span aria-hidden="true">↗</span>
               </a>
-              <a
-                className="contact-link"
-                href={profile.instagramUrl || "#kontakt-forma"}
-                rel={profile.instagramUrl ? "noreferrer" : undefined}
-                target={profile.instagramUrl ? "_blank" : undefined}
-              >
-                Instagram
-                <span>
-                  {profile.instagramUrl
-                    ? "↗"
-                    : "dodaj link u podešavanjima sajta"}
-                </span>
+              {profile.instagramUrl ? (
+                <a
+                  className="contact-link"
+                  href={profile.instagramUrl}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  Instagram <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+              <a className="contact-link" download href={profile.cvUrl}>
+                Preuzmi CV (PDF) <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>

@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: `Video produkcija, dron i web | ${profile.name}`,
   description:
-    "Video sadržaj i landing stranice za firme, salone i lokalne biznise. Više od 12 godina iskustva u televizijskoj produkciji.",
+    "Video sadržaj i landing stranice za firme, salone i lokalne biznise. Više od 12 godina i 30.000+ sati snimanja u televizijskoj produkciji.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

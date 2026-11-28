@@ -74,8 +74,7 @@ export default function ContactForm() {
         Pošalji upit <span aria-hidden="true">↗</span>
       </button>
       <p aria-live="polite" className="form-hint">
-        Forma otvara email aplikaciju na tvom uređaju. Adresu primaoca promeni
-        u podešavanjima sajta pre objave.
+        Forma otvara email aplikaciju na tvom uređaju.
         {notice ? <span> {notice}</span> : null}
       </p>
     </form>

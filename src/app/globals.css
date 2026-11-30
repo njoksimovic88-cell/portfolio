@@ -1960,3 +1960,77 @@ body {
     display: none;
   }
 }
+
+/* ---------- Kontakt forma: stanja ---------- */
+.form-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-form .button:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.form-field input:disabled,
+.form-field textarea:disabled {
+  opacity: 0.6;
+}
+
+.button__spinner {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 700ms linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button__spinner {
+    animation-duration: 2s;
+  }
+}
+
+.form-hint--error {
+  color: #f0a58a;
+}
+
+.form-hint a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-form--sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  border: 1px solid rgb(var(--accent-rgb) / 45%);
+  background: rgb(var(--accent-rgb) / 6%);
+}
+
+.contact-form--sent .eyebrow {
+  margin: 0;
+  color: var(--accent);
+}
+
+.contact-form__thanks {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  line-height: 1.3;
+}

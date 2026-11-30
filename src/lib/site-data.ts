@@ -45,6 +45,12 @@ export const profile = {
   phone: "064 111 3523",
   phoneHref: "tel:+381641113523",
   cvUrl: "/cv/Nemanja-Joksimovic-CV.pdf",
+  /**
+   * Kontakt forma šalje preko FormSubmit-a (bez naloga). Prva poruka stiže kao
+   * mejl za aktivaciju — klikni „Activate Form". Posle aktivacije FormSubmit
+   * pošalje nasumičan kod; zameni email u adresi tim kodom da mejl ne stoji u kodu.
+   */
+  contactEndpoint: "https://formsubmit.co/ajax/njoksimovic88@gmail.com",
   instagramUrl: "",
   whatsappUrl:
     "https://wa.me/381641113523?text=Zdravo%2C%20zainteresovan%2Fna%20sam%20za%20video%20i%20web%20usluge.",

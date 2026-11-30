@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "AI UGC reklama | Portfolio",
+  shareTitle: "AI UGC reklama — Nemanja Joksimović",
   description:
     "Uspravna AI UGC reklama za Reels i TikTok: scenario, AI naracija u ElevenLabs-u i avatar u HeyGen-u.",
-};
+  path: "/portfolio/ai-ugc-reklama",
+});
 
 export default function AiUgcReklamaPage() {
   return (

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import { profile } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
+import { profile, siteUrl } from "@/lib/site-data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,9 +17,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `Video produkcija, dron i web | ${profile.name}`,
-  description:
-    "Video sadržaj i landing stranice za firme, salone i lokalne biznise. Više od 12 godina i 30.000+ sati snimanja u televizijskoj produkciji.",
+  // Apsolutni linkovi za og:image / og:url (Viber, WhatsApp, Facebook to traže).
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({
+    title: `Video produkcija, dron i web | ${profile.name}`,
+    shareTitle: `${profile.name} — video produkcija, dron i web`,
+    description:
+      "Video sadržaj i landing stranice za firme, salone i lokalne biznise. Više od 12 godina i 30.000+ sati snimanja u televizijskoj produkciji.",
+    path: "/",
+  }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

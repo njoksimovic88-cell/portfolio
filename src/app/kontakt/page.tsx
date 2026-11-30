@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import ContactForm from "@/components/contact-form";
 import { profile } from "@/lib/site-data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Kontakt | Započnimo projekat",
+  shareTitle: "Kontakt — Nemanja Joksimović",
   description:
     "Pošalji upit za video produkciju, snimanje dronom, Reels ili landing stranicu.",
-};
+  path: "/kontakt",
+});
 
 export default function ContactPage() {
   return (

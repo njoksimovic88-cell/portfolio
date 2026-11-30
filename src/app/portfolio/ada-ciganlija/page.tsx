@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { adaCiganlijaGallery } from "@/lib/site-data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Ada Ciganlija iz vazduha | Portfolio",
+  shareTitle: "Ada Ciganlija iz vazduha — Nemanja Joksimović",
   description:
     "Galerija fotografija Ade Ciganlije snimljenih iz vazduha.",
-};
+  path: "/portfolio/ada-ciganlija",
+});
 
 export default function AdaCiganlijaPage() {
   return (

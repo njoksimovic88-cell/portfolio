@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { svetGallery } from "@/lib/site-data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Snimanja širom sveta | Portfolio",
+  shareTitle: "Snimanja širom sveta — Nemanja Joksimović",
   description:
     "Fotografije sa radnih putovanja: Njujork, Vašington, Pariz, Glazgov, Kijev, Jerusalim, Nju Delhi, Peking, Šangaj i Kjoto.",
-};
+  path: "/portfolio/svet",
+});
 
 export default function SvetPage() {
   return (

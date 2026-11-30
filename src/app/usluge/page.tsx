@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { services } from "@/lib/site-data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Usluge | Snimanje, dron, Reels i landing stranice",
+  shareTitle: "Usluge — Nemanja Joksimović",
   description:
     "Usluge video produkcije, snimanja dronom, kratkih formata i izrade landing stranica za biznise.",
-};
+  path: "/usluge",
+});
 
 export default function ServicesPage() {
   return (

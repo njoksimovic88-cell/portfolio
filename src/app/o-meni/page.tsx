@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { profile } from "@/lib/site-data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "O meni | Snimatelj i dron operater",
+  shareTitle: "O meni — Nemanja Joksimović",
   description:
     "Upoznaj snimatelja i dron operatera sa više od 12 godina i 30.000+ sati snimanja na televiziji i u video produkciji.",
-};
+  path: "/o-meni",
+});
 
 export default function AboutPage() {
   return (

@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PortfolioGrid from "@/components/portfolio-grid";
 import { portfolioWorks } from "@/lib/site-data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Portfolio | Video, dron, Reels i web",
+  shareTitle: "Portfolio — Nemanja Joksimović",
   description:
     "Pogledaj primere video produkcije, snimanja dronom, Reels sadržaja i landing stranica.",
-};
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   return (

@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Miris kuhinje – pilot kulinarske emisije | Portfolio",
+  shareTitle: "Miris kuhinje – pilot kulinarske emisije — Nemanja Joksimović",
   description:
     "Pogledaj pilot kulinarske emisije Miris kuhinje iz portfolio radova Nemanje Joksimovića.",
-};
+  path: "/portfolio/miris-kuhinje",
+});
 
 export default function MirisKuhinjePage() {
   return (

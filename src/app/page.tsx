@@ -18,16 +18,13 @@ export default function Home() {
           </p>
           <h1>
             {profile.name}
-            <span className="hero__title-line">
-              Video koji <em>prodaje.</em>
-            </span>
-            <span className="hero__title-line">
-              Stranica koja ga pretvara u klijente.
+            <span className="hero__title-line hero__title-line--main">
+              Video i sajt koji donose <em>klijente.</em>
             </span>
           </h1>
           <p className="hero__description">
-            Od prve ideje do objave — stvaram video sadržaj i web iskustva koja
-            pomažu biznisima da ostave pravi utisak.
+            Snimam promotivne video zapise, dron i Reels, i pravim landing
+            stranice — sve na jednom mestu, od ideje do objave.
           </p>
           <div className="hero__actions">
             <Link className="button button--accent" href="/portfolio">

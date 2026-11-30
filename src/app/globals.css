@@ -2060,3 +2060,20 @@ body {
   background: linear-gradient(0deg, rgb(9 10 9 / 70%), transparent);
   content: "";
 }
+
+/* ---------- Hero: jedan glavni naslov ispod imena ---------- */
+.hero h1 > .hero__title-line--main {
+  max-width: 14ch;
+  color: var(--foreground);
+  font-size: 0.82em;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+@media (max-width: 680px) {
+  .hero h1 > .hero__title-line--main {
+    max-width: none;
+    font-size: 0.8em;
+    line-height: 1.05;
+  }
+}

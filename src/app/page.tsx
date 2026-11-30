@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import ClientMarquee from "@/components/client-marquee";
 import HeroVideo from "@/components/hero-video";
 import ServiceCardGrid from "@/components/service-card-grid";
 import StatCounter from "@/components/stat-counter";
-import { clients, profile, services, stats } from "@/lib/site-data";
+import { profile, services, stats } from "@/lib/site-data";
 
 export default function Home() {
   return (
@@ -57,8 +56,6 @@ export default function Home() {
           01 / 05
         </span>
       </section>
-
-      <ClientMarquee label="Klijenti i projekti" items={clients} />
 
       <section className="section services-section" id="usluge">
         <div className="page-wrap">

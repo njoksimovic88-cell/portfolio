@@ -236,13 +236,6 @@ export const svetGallery = [
   { src: "/images/svet/kjoto.jpg", alt: "Pagoda u Kjotu iza rascvetale trešnje", caption: "Kjoto" },
 ];
 
-/** Klijenti i projekti za traku poverenja na početnoj. */
-export const clients: string[] = [
-  "Yettel",
-  "NTP Beograd",
-  "Beogradski maraton",
-  "Lacroma Beauty",
-];
 
 /** Brojke koje se animirano broje u sekciji „Iza kamere". */
 export const stats: { value: number; suffix: string; label: string }[] = [

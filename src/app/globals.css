@@ -1847,7 +1847,7 @@ body {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 500px;
   margin: 0 0 2rem;
   border-top: 1px solid var(--line);

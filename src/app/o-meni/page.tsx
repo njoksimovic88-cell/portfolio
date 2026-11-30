@@ -38,8 +38,8 @@ export default function AboutPage() {
             <p className="eyebrow">O meni</p>
             <p>
               Ja sam <strong>{profile.name}</strong> — snimatelj i dron operater
-              sa više od 12 godina i preko 30.000 sati snimanja u četiri
-              televizijske kuće. Radio sam informativni, dokumentarni i sportski
+              sa više od 12 godina i preko 30.000 sati snimanja u televizijskoj
+              produkciji. Radio sam informativni, dokumentarni i sportski
               program, uključujući uključenja uživo iz zemlje i inostranstva.
               Tamo sam naučio da brzo pronađem priču i uhvatim kadar koji
               prenosi suštinu.
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 <span>snimanja</span>
               </div>
               <div className="experience-list__item">
-                <strong>4 TV kuće</strong>
+                <strong>TV iskustvo</strong>
                 <span>informativa, dokumentarni, sport</span>
               </div>
             </div>
@@ -104,9 +104,6 @@ export default function AboutPage() {
                     </span>
                   ))}
                 </div>
-                <p className="form-hint">
-                  Konkretne modele opreme dodaj kada budeš spreman.
-                </p>
               </div>
             </div>
           </div>

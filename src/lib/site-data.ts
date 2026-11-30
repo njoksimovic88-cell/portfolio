@@ -249,5 +249,4 @@ export const svetGallery = [
 export const stats: { value: number; suffix: string; label: string }[] = [
   { value: 12, suffix: "+", label: "godina iza kamere" },
   { value: 30000, suffix: "+", label: "sati snimanja" },
-  { value: 4, suffix: "", label: "TV kuće" },
 ];

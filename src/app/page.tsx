@@ -45,7 +45,7 @@ export default function Home() {
             <span className="hero__meta-separator" />
             <span>30.000+ sati snimanja</span>
             <span className="hero__meta-separator" />
-            <span>4 TV kuće</span>
+            <span>TV iskustvo</span>
           </div>
         </div>
         <a className="hero__scroll" href="#usluge">
@@ -108,8 +108,8 @@ export default function Home() {
               <span className="text-muted">Preduzetnički pristup.</span>
             </h2>
             <p>
-              Više od 12 godina i preko 30.000 sati snimanja u četiri
-              televizijske kuće: informativni, dokumentarni i sportski program,
+              Više od 12 godina i preko 30.000 sati snimanja u televizijskoj
+              produkciji: informativni, dokumentarni i sportski program,
               uključenja uživo iz zemlje i inostranstva. Danas to iskustvo
               donosim brendovima, salonima i lokalnim biznisima kojima treba
               sadržaj sa svrhom.

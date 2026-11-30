@@ -46,11 +46,12 @@ export const profile = {
   phoneHref: "tel:+381641113523",
   cvUrl: "/cv/Nemanja-Joksimovic-CV.pdf",
   /**
-   * Kontakt forma šalje preko FormSubmit-a (bez naloga). Prva poruka stiže kao
-   * mejl za aktivaciju — klikni „Activate Form". Posle aktivacije FormSubmit
-   * pošalje nasumičan kod; zameni email u adresi tim kodom da mejl ne stoji u kodu.
+   * Kontakt forma šalje preko Web3Forms-a. Access Key se dobija besplatno na
+   * https://web3forms.com (upiše se mejl, ključ stiže na mejl). Ključ je javan
+   * po dizajnu — sme da stoji u kodu. Prazan ključ = forma nudi mejl/telefon.
    */
-  contactEndpoint: "https://formsubmit.co/ajax/njoksimovic88@gmail.com",
+  contactEndpoint: "https://api.web3forms.com/submit",
+  contactAccessKey: "25039441-757a-412d-83dc-e25d11e4b5cb",
   instagramUrl: "",
   whatsappUrl:
     "https://wa.me/381641113523?text=Zdravo%2C%20zainteresovan%2Fna%20sam%20za%20video%20i%20web%20usluge.",

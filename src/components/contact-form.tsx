@@ -43,35 +43,54 @@ export default function ContactForm() {
       )}`,
     );
 
+    if (!profile.contactAccessKey) {
+      setStatus("error");
+      setNotice("Poruka nije poslata — forma još nije povezana sa mejlom.");
+      return;
+    }
+
     setStatus("sending");
     setNotice("");
+
+    // Ne čekamo servis večno: posle 15 s prekidamo i nudimo mejl/telefon.
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
 
     try {
       const response = await fetch(profile.contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
+          access_key: profile.contactAccessKey,
+          subject,
+          from_name: "Portfolio sajt",
+          replyto: email,
           Ime: name,
           Email: email,
           Telefon: phone || "Nije naveden",
           Poruka: message,
-          _subject: subject,
-          _replyto: email,
-          _template: "table",
-          _captcha: "false",
         }),
       });
       const data = (await response.json().catch(() => null)) as
-        | { success?: string | boolean }
+        | { success?: boolean; message?: string }
         | null;
-      const ok = response.ok && data?.success !== false && data?.success !== "false";
-      if (!ok) throw new Error("send failed");
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message ?? `HTTP ${response.status}`);
+      }
 
       setStatus("sent");
       form.reset();
-    } catch {
+    } catch (error) {
+      console.error("Kontakt forma:", error);
       setStatus("error");
-      setNotice("Poruka nije poslata. Proveri internet i pokušaj ponovo, ili mi piši direktno.");
+      setNotice(
+        controller.signal.aborted
+          ? "Poruka nije poslata — servis ne odgovara. Pokušaj ponovo za minut, ili mi piši direktno."
+          : "Poruka nije poslata. Proveri internet i pokušaj ponovo, ili mi piši direktno.",
+      );
+    } finally {
+      window.clearTimeout(timeout);
     }
   }
 

@@ -39,6 +39,7 @@ export const profile = {
   name: "Nemanja Joksimović",
   showreelVideo: "/videos/showreel.mp4",
   showreelPoster: "/videos/showreel-poster.jpg",
+  portrait: "/images/nemanja-portret.jpg",
   /** Fotka iza kamere za sekciju „Iza kamere" — zameni pravom fotkom sa snimanja. */
   behindTheScenes: "/images/dron-ada-dva-camca.jpg",
   email: "njoksimovic88@gmail.com",

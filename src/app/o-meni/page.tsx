@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { profile } from "@/lib/site-data";
@@ -23,12 +24,15 @@ export default function AboutPage() {
       </section>
       <section className="section">
         <div className="page-wrap about-layout">
-          <div className="about-photo-slot">
-            <span aria-hidden="true" className="about-photo-slot__icon">
-              +
-            </span>
-            <strong>Ovde dodaj svoju fotografiju</strong>
-            <span>/public/media/portret.jpg</span>
+          <div className="about-photo">
+            <Image
+              src={profile.portrait}
+              alt={`${profile.name}, snimatelj i dron operater, ispred Ajfelove kule u Parizu`}
+              fill
+              priority
+              sizes="(max-width: 760px) 100vw, 42vw"
+            />
+            <span className="image-caption">Pariz · snimanje u inostranstvu</span>
           </div>
           <div className="about-copy">
             <p className="eyebrow">O meni</p>

@@ -1,25 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import ClientMarquee from "@/components/client-marquee";
+import HeroVideo from "@/components/hero-video";
 import ServiceCardGrid from "@/components/service-card-grid";
-import { profile, services } from "@/lib/site-data";
+import StatCounter from "@/components/stat-counter";
+import { clients, profile, services, stats } from "@/lib/site-data";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <video
-          aria-hidden="true"
-          className="hero__video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/media/showreel-poster.svg"
-        >
-          {profile.showreelVideo ? (
-            <source src={profile.showreelVideo} type="video/mp4" />
-          ) : null}
-        </video>
+        <HeroVideo src={profile.showreelVideo} poster={profile.showreelPoster} />
         <div className="hero__shade" />
         <div className="hero__content page-wrap">
           <p className="hero__eyebrow">
@@ -67,6 +58,8 @@ export default function Home() {
         </span>
       </section>
 
+      <ClientMarquee label="Klijenti i projekti" items={clients} />
+
       <section className="section services-section" id="usluge">
         <div className="page-wrap">
           <div className="section-heading">
@@ -103,12 +96,12 @@ export default function Home() {
         <div className="page-wrap about-teaser__grid">
           <div className="about-teaser__visual">
             <Image
-              src="/media/services/snimanje.svg"
-              alt="Ilustrativni vizuelni placeholder za video produkciju"
+              src={profile.behindTheScenes}
+              alt="Dva čamca na Adi Ciganliji snimljena dronom"
               fill
               sizes="(max-width: 760px) 100vw, 48vw"
             />
-            <span className="image-caption">12+ godina iskustva</span>
+            <span className="image-caption">Snimak dronom · Ada Ciganlija</span>
           </div>
           <div className="about-teaser__copy">
             <p className="eyebrow">Iza kamere</p>
@@ -124,6 +117,11 @@ export default function Home() {
               donosim brendovima, salonima i lokalnim biznisima kojima treba
               sadržaj sa svrhom.
             </p>
+            <div className="stats" aria-label="Iskustvo u brojkama">
+              {stats.map((stat) => (
+                <StatCounter key={stat.label} {...stat} />
+              ))}
+            </div>
             <Link className="text-link" href="/o-meni">
               Upoznaj me <span aria-hidden="true">↗</span>
             </Link>

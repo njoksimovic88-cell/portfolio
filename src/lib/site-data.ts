@@ -24,9 +24,23 @@ export type PortfolioWork = {
   description: string;
 };
 
+/**
+ * Javna adresa sajta (za Google, sitemap i deljenje linkova).
+ * Kad dobiješ svoj domen, postavi NEXT_PUBLIC_SITE_URL na Vercelu
+ * (npr. https://nemanjajoksimovic.com). Do tada se koristi Vercel adresa.
+ */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const profile = {
   name: "Nemanja Joksimović",
-  showreelVideo: "",
+  showreelVideo: "/videos/showreel.mp4",
+  showreelPoster: "/videos/showreel-poster.jpg",
+  /** Fotka iza kamere za sekciju „Iza kamere" — zameni pravom fotkom sa snimanja. */
+  behindTheScenes: "/images/dron-ada-dva-camca.jpg",
   email: "njoksimovic88@gmail.com",
   phone: "064 111 3523",
   phoneHref: "tel:+381641113523",
@@ -43,7 +57,8 @@ export const services: Service[] = [
     shortDescription: "Video koji priča tvoju priču.",
     description:
       "Promotivni i brend video sadržaj koji jasno predstavlja tvoj biznis. Od planiranja kadra do završne montaže — sadržaj prilagođen kanalu na kom će se gledati.",
-    image: "/media/services/snimanje.svg",
+    image: "/media/previews/snimanje-poster.jpg",
+    imageAlt: "Voditelj u studijskoj kuhinji tokom snimanja emisije",
     previewVideo: "/media/previews/snimanje.mp4",
     symbol: "◉",
   },
@@ -55,6 +70,7 @@ export const services: Service[] = [
       "Vazdušni kadrovi za promociju lokacija, objekata i događaja. Svaki let i snimanje planiraju se u skladu sa lokacijom i važećim pravilima.",
     image: "/images/dron-ada-marina.jpg",
     imageAlt: "Pogled iz vazduha na marinu na Adi Ciganliji",
+    previewVideo: "/media/previews/dron.mp4",
     symbol: "⌁",
   },
   {
@@ -63,17 +79,19 @@ export const services: Service[] = [
     shortDescription: "Kratak format. Jak utisak.",
     description:
       "Vertikalni video za društvene mreže: dinamična montaža, jasna poruka i format spreman za objavu na Instagramu, TikToku i drugim kanalima.",
-    image: "/media/services/reels.svg",
+    image: "/media/previews/reels-poster.jpg",
+    imageAlt: "Uspravni kadar voditeljke za društvene mreže",
     previewVideo: "/media/previews/reels.mp4",
     symbol: "▷",
   },
   {
     category: "web",
     title: "Web",
-    shortDescription: "Landing stranica koja vodi do upita.",
+    shortDescription: "Landing stranica koja vodi do upita — i meri ih.",
     description:
-      "Brza, mobilno prilagođena landing stranica koja spaja ponudu, video i jasan poziv na akciju — da potencijalni klijent zna šta nudite i kako da vas kontaktira.",
-    image: "/media/services/web.svg",
+      "Tekst, izrada i objava mobilno prilagođene landing stranice, uz video i jasan poziv na akciju. Postavljam Google Analytics i Meta piksel, pa znaš koliko ljudi zove, zakazuje i dolazi sa Instagrama — a Meta Ads kampanja može da dovede nove posetioce.",
+    image: "/media/previews/web-poster.jpg",
+    imageAlt: "Landing stranica Lacroma Beauty na ekranu telefona",
     previewVideo: "/media/previews/web.mp4",
     symbol: "↗",
   },
@@ -99,6 +117,16 @@ export const portfolioWorks: PortfolioWork[] = [
     kind: "video",
     description:
       "Cela epizoda u studijskoj kuhinji: priprema, krupni planovi, plasiranje glavnog jela i dezerta.",
+  },
+  {
+    title: "Snimanja širom sveta",
+    category: "snimanje",
+    image: "/images/svet/njujork.jpg",
+    imageAlt: "Bruklinski most i Menhetn u Njujorku",
+    detailHref: "/portfolio/svet",
+    kind: "fotografija",
+    description:
+      "Jedanaest gradova na tri kontinenta, od Njujorka i Vašingtona do Pekinga i Nju Delhija — fotografije sa radnih putovanja.",
   },
   {
     title: "Beogradski maraton – graviranje medalja",
@@ -149,21 +177,23 @@ export const portfolioWorks: PortfolioWork[] = [
   {
     title: "Lacroma Beauty – landing stranica",
     category: "web",
-    image: "/media/services/web.svg",
-    imageAlt: "Ilustracija landing stranice",
+    image: "/media/previews/web-poster.jpg",
+    imageAlt: "Landing stranica Lacroma Beauty na ekranu telefona",
+    previewVideo: "/media/previews/web.mp4",
     externalHref: "https://lacroma-beauty.netlify.app",
     kind: "landing stranica",
     description:
       "Usluge, cene, galerija i zakazivanje termina, uz Google Analytics i Meta piksel. Stranica je uživo.",
   },
   {
-    title: "Mount Inn Devetka, Zlatibor",
+    title: "Mount Inn Devetka, Zlatibor – landing stranica",
     category: "web",
-    image: "/media/services/web.svg",
-    imageAlt: "Ilustracija landing stranice",
-    externalHref: "https://claude.ai/artifact/CpqdVBzue52LaV31JDWmsV",
+    image: "/images/mount-inn.jpg",
+    imageAlt: "Apartman Mount Inn Devetka na Zlatiboru",
+    externalHref: "https://apartman-zlatibor-centar.netlify.app",
     kind: "landing stranica",
-    description: "Stranica za smeštaj, sa ponudom i kontaktom.",
+    description:
+      "Stranica za apartman na Zlatiboru: galerija, ponuda, mapa i brz upit preko WhatsApp-a i Vibera. Stranica je uživo.",
   },
 ];
 
@@ -190,4 +220,33 @@ export const adaCiganlijaGallery = [
     alt: "Marina na Adi Ciganliji snimljena iz vazduha",
     caption: "Marina na Adi Ciganliji",
   },
+];
+
+export const svetGallery = [
+  { src: "/images/svet/njujork.jpg", alt: "Bruklinski most i neboderi Menhetna", caption: "Njujork — Bruklinski most" },
+  { src: "/images/svet/vasington.jpg", alt: "Kupola Kapitola iza krošnji drveća", caption: "Vašington — Kapitol" },
+  { src: "/images/svet/pariz.jpg", alt: "Ajfelova kula u sumrak, iznad pariskih zgrada", caption: "Pariz" },
+  { src: "/images/svet/glazgov.jpg", alt: "Obala reke Klajd u Glazgovu u sumrak, sa kranom i dvoranama", caption: "Glazgov" },
+  { src: "/images/svet/kijev.jpg", alt: "Andrejevska crkva iznad zelenila", caption: "Kijev — Andrejevska crkva" },
+  { src: "/images/svet/jerusalim.jpg", alt: "Krovovi Starog grada u Jerusalimu", caption: "Jerusalim — Stari grad" },
+  { src: "/images/svet/delhi.jpg", alt: "Prometna ulica sa rikšama u Nju Delhiju", caption: "Nju Delhi" },
+  { src: "/images/svet/peking.jpg", alt: "Kapija muzeja Zabranjenog grada", caption: "Peking — Zabranjeni grad" },
+  { src: "/images/svet/kineski-zid.jpg", alt: "Kineski zid koji se proteže preko zelenih brda", caption: "Kineski zid" },
+  { src: "/images/svet/sangaj.jpg", alt: "Osvetljeni neboderi Šangaja noću, odraženi u reci", caption: "Šangaj" },
+  { src: "/images/svet/kjoto.jpg", alt: "Pagoda u Kjotu iza rascvetale trešnje", caption: "Kjoto" },
+];
+
+/** Klijenti i projekti za traku poverenja na početnoj. */
+export const clients: string[] = [
+  "Yettel",
+  "NTP Beograd",
+  "Beogradski maraton",
+  "Lacroma Beauty",
+];
+
+/** Brojke koje se animirano broje u sekciji „Iza kamere". */
+export const stats: { value: number; suffix: string; label: string }[] = [
+  { value: 12, suffix: "+", label: "godina iza kamere" },
+  { value: 30000, suffix: "+", label: "sati snimanja" },
+  { value: 4, suffix: "", label: "TV kuće" },
 ];

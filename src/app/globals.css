@@ -1436,11 +1436,13 @@ textarea:focus-visible {
   }
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .service-card__video {
     display: none;
   }
+}
 
+@media (hover: none), (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -1788,5 +1790,267 @@ body {
     background:
       linear-gradient(0deg, #090a09 0%, rgb(9 10 9 / 78%) 46%, rgb(9 10 9 / 26%) 100%),
       linear-gradient(90deg, rgb(9 10 9 / 40%), transparent);
+  }
+}
+
+/* ---------- Showreel u hero-u ---------- */
+.hero__video {
+  opacity: 0.42;
+}
+
+.hero__video-toggle {
+  position: absolute;
+  z-index: 2;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: 4.5rem;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(241 237 228 / 24%);
+  background: rgb(9 10 9 / 55%);
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.hero__video-toggle span {
+  font-size: 0.6rem;
+  letter-spacing: 0;
+}
+
+.hero__video-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero__video-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Traka TV kuća i klijenata ---------- */
+.client-marquee {
+  border-block: 1px solid var(--line);
+  background: #0c0d0b;
+}
+
+.client-marquee__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: 1.6rem;
+}
+
+.client-marquee__label {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.client-marquee__viewport {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.client-marquee__track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  list-style: none;
+  animation: client-marquee 38s linear infinite;
+}
+
+.client-marquee__viewport:hover .client-marquee__track {
+  animation-duration: 90s;
+}
+
+.client-marquee__track li {
+  color: #c4c0b7;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.client-marquee__track li::after {
+  margin-left: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--accent);
+  content: "✦";
+  font-size: 0.6em;
+  font-style: normal;
+  vertical-align: middle;
+}
+
+@keyframes client-marquee {
+  to {
+    transform: translateX(calc(-50% - clamp(2.5rem, 5vw, 4.5rem) / 2));
+  }
+}
+
+@media (max-width: 680px) {
+  .client-marquee__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .client-marquee__viewport {
+    width: 100%;
+  }
+
+  .hero__video-toggle {
+    bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee__track {
+    flex-wrap: wrap;
+    width: auto;
+    gap: 0.75rem 2rem;
+    animation: none;
+  }
+
+  .client-marquee__track li[aria-hidden="true"] {
+    display: none;
+  }
+
+  .client-marquee__track li::after {
+    margin-left: 2rem;
+  }
+
+  .client-marquee__viewport {
+    mask-image: none;
+  }
+}
+
+/* ---------- Iza kamere: portret + brojke ---------- */
+.about-teaser__visual > img {
+  object-position: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 500px;
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1rem 0 0;
+}
+
+.stat + .stat {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+}
+
+.stat__value {
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stat__label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 680px) {
+  .stat {
+    padding-right: 0.6rem;
+  }
+
+  .stat + .stat {
+    padding-left: 0.75rem;
+  }
+
+  .stat__value {
+    font-size: 1.4rem;
+    white-space: nowrap;
+  }
+
+  .stat__label {
+    font-size: 0.62rem;
+  }
+}
+
+/* ---------- Telefon: čitljiv tekst i dodirne zone ≥44px ---------- */
+@media (max-width: 680px) {
+  /* Opisi i tekst koji se čita — najmanje ~13px */
+  .service-card__copy p,
+  .work-card__details p,
+  .work-note,
+  .form-hint,
+  .experience-list__item span {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  /* Kratke oznake — najmanje ~11.5px */
+  .hero__meta,
+  .stat__label,
+  .work-card__kind,
+  .skill-tag,
+  .image-caption,
+  .site-footer__note {
+    font-size: 0.72rem;
+  }
+
+  /* Linkovi koji se dodiruju prstom */
+  .text-link,
+  .project-back-link,
+  .contact-link,
+  .site-footer__links a,
+  .wordmark {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .contact-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .service-detail__link,
+  .contact-details a,
+  .about-copy p > a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .filter-button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 680px) {
+  /* „Skroluj" je ukras; na telefonu mu je mesto dugme za pauzu showreel-a */
+  .hero__video-toggle ~ .hero__scroll,
+  .hero:has(.hero__video-toggle) .hero__scroll {
+    display: none;
   }
 }

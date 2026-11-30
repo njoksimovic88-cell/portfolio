@@ -76,12 +76,16 @@ export default function ServicesPage() {
               <span aria-hidden="true">02</span> Plan snimanja i video sadržaj
             </div>
             <div className="package-list__item">
-              <span aria-hidden="true">03</span> Mobilno prilagođena landing
-              stranica
+              <span aria-hidden="true">03</span> Landing stranica — tekst,
+              izrada i objava
             </div>
             <div className="package-list__item">
-              <span aria-hidden="true">04</span> Jasni pozivi na akciju i
-              analitika
+              <span aria-hidden="true">04</span> Google Analytics i Meta piksel
+              (pozivi, zakazivanja, Instagram)
+            </div>
+            <div className="package-list__item">
+              <span aria-hidden="true">05</span> Meta Ads kampanja, po
+              dogovoru
             </div>
           </div>
         </div>

@@ -2077,3 +2077,60 @@ body {
     line-height: 1.05;
   }
 }
+
+
+/* Istaknut rad (npr. R-TRANS): prvi u listi, preko cele širine. */
+.work-card--featured {
+  grid-column: 1 / -1;
+}
+
+.work-card--featured .work-card__media {
+  aspect-ratio: 2.2;
+  border-color: rgb(var(--accent-rgb) / 70%);
+}
+
+.work-card--featured .work-card__media > img {
+  object-position: center 45%;
+}
+
+/* Oznake idu dole, da ne prekrivaju logo i meni na snimku sajta. */
+.work-card--featured .work-card__kind,
+.work-card--featured .work-card__badge {
+  top: auto;
+  bottom: 1rem;
+}
+
+.work-card--featured .work-card__details h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+}
+
+.work-card--featured .work-card__details p {
+  max-width: 62ch;
+}
+
+.work-card__badge {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.43rem 0.7rem;
+  background: var(--accent);
+  color: #111210;
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 680px) {
+  .work-card--featured .work-card__media {
+    aspect-ratio: 1.32;
+  }
+}
+
+@media (min-width: 681px) {
+  .work-card--featured .work-card__details p {
+    font-size: 0.85rem;
+  }
+}

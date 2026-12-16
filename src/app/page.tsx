@@ -23,8 +23,9 @@ export default function Home() {
             </span>
           </h1>
           <p className="hero__description">
-            Snimam promotivne video zapise, dron i Reels, i pravim landing
-            stranice — sve na jednom mestu, od ideje do objave.
+            Snimam promotivne video zapise, dron i Reels, i pravim sajtove —
+            od teksta i dizajna do domena, hostinga i analitike. Sve na jednom
+            mestu, od ideje do objave.
           </p>
           <div className="hero__actions">
             <Link className="button button--accent" href="/portfolio">
@@ -109,7 +110,7 @@ export default function Home() {
               produkciji: informativni, dokumentarni i sportski program,
               uključenja uživo iz zemlje i inostranstva. Danas to iskustvo
               donosim brendovima, salonima i lokalnim biznisima kojima treba
-              sadržaj sa svrhom.
+              sadržaj sa svrhom — i sajt koji taj sadržaj pretvara u upite.
             </p>
             <div className="stats" aria-label="Iskustvo u brojkama">
               {stats.map((stat) => (

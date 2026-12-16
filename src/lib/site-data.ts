@@ -20,8 +20,10 @@ export type PortfolioWork = {
   detailHref?: string;
   /** Spoljni link (Drive, živ sajt) — otvara se u novom tabu. */
   externalHref?: string;
-  kind: "video" | "fotografija" | "landing stranica";
+  kind: "video" | "fotografija" | "landing stranica" | "sajt";
   description: string;
+  /** Istaknut rad: prikazuje se prvi, preko cele širine, sa oznakom. */
+  featured?: boolean;
 };
 
 /**
@@ -95,9 +97,9 @@ export const services: Service[] = [
   {
     category: "web",
     title: "Web",
-    shortDescription: "Landing stranica koja vodi do upita — i meri ih.",
+    shortDescription: "Sajt koji vodi do upita — i meri ih.",
     description:
-      "Tekst, izrada i objava mobilno prilagođene landing stranice, uz video i jasan poziv na akciju. Postavljam Google Analytics i Meta piksel, pa znaš koliko ljudi zove, zakazuje i dolazi sa Instagrama — a Meta Ads kampanja može da dovede nove posetioce.",
+      "Ceo sajt preuzimam na sebe: tekst, dizajn i izrada mobilno prilagođene stranice, kupovina i povezivanje domena, hosting i objava. Postavljam Google Analytics, Meta piksel ili Cloudflare analitiku, pa znaš koliko ljudi zove i piše — a posle objave održavam sajt i menjam sadržaj kad zatreba. Meta Ads kampanja može da dovede nove posetioce.",
     image: "/media/previews/web-poster.jpg",
     imageAlt: "Landing stranica Lacroma Beauty na ekranu telefona",
     previewVideo: "/media/previews/web.mp4",
@@ -106,6 +108,18 @@ export const services: Service[] = [
 ];
 
 export const portfolioWorks: PortfolioWork[] = [
+  {
+    title: "R-TRANS Surčin – sajt firme",
+    category: "web",
+    image: "/images/r-trans.jpg",
+    imageAlt:
+      "Početna strana sajta R-TRANS Surčin: kombiji na carinskom terminalu i dugmad za poziv",
+    externalHref: "https://rtrans.rs",
+    kind: "sajt",
+    featured: true,
+    description:
+      "Kompletan sajt za prevoz robe sa carinskog terminala, od ideje do objave: tekst i dizajn, srpska i engleska verzija, poziv, WhatsApp i Viber jednim klikom, domen rtrans.rs, hosting na Cloudflare-u i praćenje poseta. Sajt je uživo, a ja ga održavam.",
+  },
   {
     title: "Ada Ciganlija iz vazduha",
     category: "dron",

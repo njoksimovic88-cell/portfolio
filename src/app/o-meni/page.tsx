@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   title: "O meni | Snimatelj i dron operater",
   shareTitle: "O meni — Nemanja Joksimović",
   description:
-    "Upoznaj snimatelja i dron operatera sa više od 12 godina i 30.000+ sati snimanja na televiziji i u video produkciji.",
+    "Upoznaj snimatelja i dron operatera sa više od 12 godina i 30.000+ sati snimanja na televiziji, koji pravi i kompletne sajtove — od dizajna do domena i analitike.",
   path: "/o-meni",
 });
 
@@ -47,9 +47,16 @@ export default function AboutPage() {
             <p>
               Danas to iskustvo koristim da pomognem firmama, salonima i
               lokalnim biznisima da se predstave jasno i profesionalno — kroz
-              video, kratke formate i landing stranice napravljene oko njihove
-              ponude. Radim i podkaste: postavku i snimanje sa više kamera, ton
-              i montažu duge forme.
+              video, kratke formate i sajtove napravljene oko njihove ponude.
+              Radim i podkaste: postavku i snimanje sa više kamera, ton i
+              montažu duge forme.
+            </p>
+            <p>
+              Sajt radim od početka do kraja, pa klijent ne mora da brine ni o
+              čemu tehničkom: tekst i dizajn, izrada mobilno prilagođene
+              stranice, kupovina i povezivanje domena, hosting i objava,
+              Google Analytics, Meta piksel i Cloudflare analitika, osnovni
+              SEO i održavanje posle objave.
             </p>
             <p>
               <a download href={profile.cvUrl}>
@@ -84,7 +91,12 @@ export default function AboutPage() {
                     "HeyGen",
                     "ElevenLabs",
                     "ChatGPT i Claude",
-                    "Landing stranice",
+                    "Izrada sajtova i landing stranica",
+                    "Domen i hosting",
+                    "Cloudflare",
+                    "Netlify",
+                    "Osnovni SEO",
+                    "Održavanje sajta",
                     "Meta Ads",
                     "Google Analytics",
                     "Meta piksel",

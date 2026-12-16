@@ -110,7 +110,9 @@ export default function PortfolioGrid({
       <div aria-live="polite" className="work-grid" ref={gridRef}>
         {visibleWorks.map((work) => (
           <article
-            className="work-card"
+            className={
+              work.featured ? "work-card work-card--featured" : "work-card"
+            }
             data-preview={work.previewVideo ? work.title : undefined}
             key={work.title}
             onPointerEnter={(event) => {
@@ -129,7 +131,11 @@ export default function PortfolioGrid({
                   `Ilustrativni placeholder za rad: ${work.title}`
                 }
                 fill
-                sizes="(max-width: 680px) 100vw, 50vw"
+                sizes={
+                  work.featured
+                    ? "(max-width: 1280px) 100vw, 1200px"
+                    : "(max-width: 680px) 100vw, 50vw"
+                }
                 src={work.image}
               />
               {work.previewVideo && activePreview === work.title ? (
@@ -161,6 +167,9 @@ export default function PortfolioGrid({
                 />
               ) : null}
               <span className="work-card__kind">{work.kind}</span>
+              {work.featured ? (
+                <span className="work-card__badge">Najnoviji projekat</span>
+              ) : null}
               {work.kind === "video" && activePreview !== work.title ? (
                 <span aria-hidden="true" className="work-card__play">
                   ▷

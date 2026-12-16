@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   title: "Usluge | Snimanje, dron, Reels i landing stranice",
   shareTitle: "Usluge — Nemanja Joksimović",
   description:
-    "Usluge video produkcije, snimanja dronom, kratkih formata i izrade landing stranica za biznise.",
+    "Usluge video produkcije, snimanja dronom, kratkih formata i izrade kompletnih sajtova za biznise — od dizajna do domena, hostinga i analitike.",
   path: "/usluge",
 });
 
@@ -79,12 +79,12 @@ export default function ServicesPage() {
               <span aria-hidden="true">02</span> Plan snimanja i video sadržaj
             </div>
             <div className="package-list__item">
-              <span aria-hidden="true">03</span> Landing stranica — tekst,
-              izrada i objava
+              <span aria-hidden="true">03</span> Sajt ili landing stranica —
+              tekst, dizajn, izrada, domen, hosting i objava
             </div>
             <div className="package-list__item">
               <span aria-hidden="true">04</span> Google Analytics i Meta piksel
-              (pozivi, zakazivanja, Instagram)
+              (pozivi, zakazivanja, Instagram), uz održavanje posle objave
             </div>
             <div className="package-list__item">
               <span aria-hidden="true">05</span> Meta Ads kampanja, po

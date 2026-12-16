@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: `Video produkcija, dron i web | ${profile.name}`,
     shareTitle: `${profile.name} — video produkcija, dron i web`,
     description:
-      "Video sadržaj i kompletni sajtovi za firme, salone i lokalne biznise — od dizajna do domena i analitike. Više od 12 godina i 30.000+ sati snimanja u televizijskoj produkciji.",
+      "Video sadržaj i kompletni sajtovi za firme, salone i lokalne biznise — od dizajna do domena i analitike. Više od 13 godina i 30.000+ sati snimanja u televizijskoj produkciji.",
     path: "/",
   }),
 };

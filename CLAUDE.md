@@ -1,7 +1,7 @@
 # Memorija projekta
 
 ## Svrha
-- Portfolio na srpskom za snimatelja i dron operatera sa 12+ godina televizijskog iskustva (Pink, RTS, Tanjug), uz usluge izrade landing stranica.
+- Portfolio na srpskom za snimatelja i dron operatera sa 13+ godina televizijskog iskustva, uz usluge izrade landing stranica.
 - Publika su firme, saloni i lokalni biznisi kojima trebaju video sadržaj i web prisustvo.
 - Ime vlasnika je Nemanja Joksimović; kontakt, fotografije, video-snimci, oprema i radovi ostaju označeni kao podaci za zamenu dok ih korisnik ne dostavi.
 

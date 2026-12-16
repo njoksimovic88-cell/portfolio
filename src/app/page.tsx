@@ -39,7 +39,7 @@ export default function Home() {
             </a>
           </div>
           <div className="hero__meta">
-            <span>12+ godina iza kamere</span>
+            <span>13+ godina iza kamere</span>
             <span className="hero__meta-separator" />
             <span>30.000+ sati snimanja</span>
             <span className="hero__meta-separator" />
@@ -106,7 +106,7 @@ export default function Home() {
               <span className="text-muted">Preduzetnički pristup.</span>
             </h2>
             <p>
-              Više od 12 godina i preko 30.000 sati snimanja u televizijskoj
+              Više od 13 godina i preko 30.000 sati snimanja u televizijskoj
               produkciji: informativni, dokumentarni i sportski program,
               uključenja uživo iz zemlje i inostranstva. Danas to iskustvo
               donosim brendovima, salonima i lokalnim biznisima kojima treba

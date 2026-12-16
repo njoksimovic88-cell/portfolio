@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   title: "O meni | Snimatelj i dron operater",
   shareTitle: "O meni — Nemanja Joksimović",
   description:
-    "Upoznaj snimatelja i dron operatera sa više od 12 godina i 30.000+ sati snimanja na televiziji, koji pravi i kompletne sajtove — od dizajna do domena i analitike.",
+    "Upoznaj snimatelja i dron operatera sa više od 13 godina i 30.000+ sati snimanja na televiziji, koji pravi i kompletne sajtove — od dizajna do domena i analitike.",
   path: "/o-meni",
 });
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <p className="eyebrow">O meni</p>
             <p>
               Ja sam <strong>{profile.name}</strong> — snimatelj i dron operater
-              sa više od 12 godina i preko 30.000 sati snimanja u televizijskoj
+              sa više od 13 godina i preko 30.000 sati snimanja u televizijskoj
               produkciji. Radio sam informativni, dokumentarni i sportski
               program, uključujući uključenja uživo iz zemlje i inostranstva.
               Tamo sam naučio da brzo pronađem priču i uhvatim kadar koji
@@ -65,7 +65,7 @@ export default function AboutPage() {
             </p>
             <div aria-label="Televizijsko iskustvo" className="experience-list">
               <div className="experience-list__item">
-                <strong>12+ godina</strong>
+                <strong>13+ godina</strong>
                 <span>iza kamere</span>
               </div>
               <div className="experience-list__item">

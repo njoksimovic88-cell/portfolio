@@ -258,6 +258,6 @@ export const svetGallery = [
 
 /** Brojke koje se animirano broje u sekciji „Iza kamere". */
 export const stats: { value: number; suffix: string; label: string }[] = [
-  { value: 12, suffix: "+", label: "godina iza kamere" },
+  { value: 13, suffix: "+", label: "godina iza kamere" },
   { value: 30000, suffix: "+", label: "sati snimanja" },
 ];

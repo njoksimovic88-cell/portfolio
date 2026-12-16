@@ -28,14 +28,11 @@ export type PortfolioWork = {
 
 /**
  * Javna adresa sajta (za Google, sitemap i deljenje linkova).
- * Kad dobiješ svoj domen, postavi NEXT_PUBLIC_SITE_URL na Vercelu
- * (npr. https://nemanjajoksimovic.com). Do tada se koristi Vercel adresa.
+ * Sajt je na Cloudflare Pages. Kad dobiješ svoj domen, promeni adresu ovde
+ * ili je postavi kroz NEXT_PUBLIC_SITE_URL pri build-u.
  */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nemanja-joksimovic.pages.dev";
 
 export const profile = {
   name: "Nemanja Joksimović",

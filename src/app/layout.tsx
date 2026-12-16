@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { pageMetadata } from "@/lib/seo";
 import { profile, siteUrl } from "@/lib/site-data";
 import "./globals.css";
 
-const geistSans = Geist({
+// Fontovi su u projektu (src/app/fonts), pa build ne zavisi od Google Fonts-a.
+const geistSans = localFont({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {

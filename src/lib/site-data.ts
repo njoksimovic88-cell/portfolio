@@ -41,6 +41,9 @@ export const profile = {
   name: "Nemanja Joksimović",
   showreelVideo: "/videos/showreel.mp4",
   showreelPoster: "/videos/showreel-poster.jpg",
+  /** Showreel sa kontrolama na početnoj (oko 1 minut, bez Yettel snimka). */
+  showreelFullVideo: "/videos/showreel-60.mp4",
+  showreelFullPoster: "/videos/showreel-60-poster.jpg",
   portrait: "/images/nemanja-portret.jpg",
   /** Fotka iza kamere za sekciju „Iza kamere" — zameni pravom fotkom sa snimanja. */
   behindTheScenes: "/images/dron-ada-dva-camca.jpg",

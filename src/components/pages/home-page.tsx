@@ -208,10 +208,10 @@ export default function HomePage({ lang }: { lang: Lang }) {
             className="project-video showreel-section__video"
             controls
             playsInline
-            poster={profile.showreelPoster}
+            poster={profile.showreelFullPoster}
             preload="none"
           >
-            <source src={profile.showreelVideo} type="video/mp4" />
+            <source src={profile.showreelFullVideo} type="video/mp4" />
             {t.noVideo}
           </video>
         </div>

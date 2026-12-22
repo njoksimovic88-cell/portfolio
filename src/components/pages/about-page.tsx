@@ -50,20 +50,20 @@ const copy = {
       "Snimanje",
       "Dron",
       "Vertikalni video",
-      "Montaža — CapCut",
-      "Photoshop",
-      "Canva",
-      "HeyGen",
-      "ElevenLabs",
-      "ChatGPT i Claude",
+      "Montaža",
       "Izrada sajtova i landing stranica",
       "Domen i hosting",
-      "Cloudflare",
-      "Netlify",
       "Održavanje sajta",
       "Meta Ads",
       "Google Analytics",
       "Meta piksel",
+    ],
+    toolsTitle: "Alati",
+    tools: [
+      "VS Code",
+      "GitHub",
+      "CapCut",
+      "ChatGPT i Claude",
     ],
     gearTitle: "Oprema",
     gear: ["Video kamera", "Dron", "Audio oprema"],
@@ -107,12 +107,11 @@ const copy = {
       "Filming",
       "Drone",
       "Vertical video",
-      "Editing — CapCut",
+      "Video editing",
       "Photoshop",
       "Canva",
       "HeyGen",
       "ElevenLabs",
-      "ChatGPT and Claude",
       "Websites and landing pages",
       "Domain and hosting",
       "Cloudflare",
@@ -121,6 +120,19 @@ const copy = {
       "Meta Ads",
       "Google Analytics",
       "Meta pixel",
+    ],
+    toolsTitle: "Tools",
+    tools: [
+      "VS Code",
+      "GitHub",
+      "Cloudflare",
+      "Netlify",
+      "Canva",
+      "Photoshop",
+      "CapCut",
+      "HeyGen",
+      "ElevenLabs",
+      "ChatGPT and Claude",
     ],
     gearTitle: "Equipment",
     gear: ["Video camera", "Drone", "Audio equipment"],
@@ -185,6 +197,16 @@ export default function AboutPage({ lang }: { lang: Lang }) {
                   {t.skills.map((skill) => (
                     <span className="skill-tag" key={skill}>
                       {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="skill-group">
+                <h2>{t.toolsTitle}</h2>
+                <div className="skill-tags">
+                  {t.tools.map((tool) => (
+                    <span className="skill-tag" key={tool}>
+                      {tool}
                     </span>
                   ))}
                 </div>

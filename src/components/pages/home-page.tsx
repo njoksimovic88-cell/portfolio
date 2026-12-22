@@ -177,7 +177,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           {t.scroll}
         </a>
         <span className="hero__index" aria-hidden="true">
-          01 / 05
+          01 / 04
         </span>
       </section>
 

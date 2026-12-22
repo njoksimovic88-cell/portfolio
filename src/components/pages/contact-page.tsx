@@ -91,6 +91,14 @@ export default function ContactPage({ lang }: { lang: Lang }) {
               >
                 WhatsApp <span aria-hidden="true">↗</span>
               </a>
+              <a
+                className="contact-link"
+                href={profile.linkedinUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
               {profile.instagramUrl ? (
                 <a
                   className="contact-link"

@@ -27,6 +27,9 @@ export default function SiteFooter() {
         <div className="site-footer__links">
           <Link href={localePath(lang, "/portfolio")}>{t.work}</Link>
           <Link href={localePath(lang, "/kontakt")}>{t.contact}</Link>
+          <a href={profile.linkedinUrl} rel="noreferrer" target="_blank">
+            LinkedIn
+          </a>
           <a href="#top">{t.top}</a>
         </div>
       </div>

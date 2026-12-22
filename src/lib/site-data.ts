@@ -56,6 +56,7 @@ export const profile = {
   contactEndpoint: "https://api.web3forms.com/submit",
   contactAccessKey: "25039441-757a-412d-83dc-e25d11e4b5cb",
   instagramUrl: "",
+  linkedinUrl: "https://www.linkedin.com/in/nemanja-joksimovi%C4%87-5458731bb/",
   whatsappUrl:
     "https://wa.me/381641113523?text=Zdravo%2C%20zainteresovan%2Fna%20sam%20za%20video%20i%20web%20usluge.",
 };

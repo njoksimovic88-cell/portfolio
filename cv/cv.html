@@ -6,11 +6,11 @@
 <!-- Izvor za public/cv/Nemanja-Joksimovic-CV.pdf. Posle izmene: npm run cv -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
-  @page { size: A4; margin: 16mm 17mm 15mm; }
+  @page { size: A4; margin: 14mm 17mm 13mm; }
   :root { --ink:#1f1b1c; --muted:#6d6366; --rule:#dedad8; --accent:#8a2c3b; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin:0; color:var(--ink); font:10.4pt/1.55 "Source Serif 4", Georgia, serif; }
+  body { margin:0; color:var(--ink); font:10.1pt/1.5 "Source Serif 4", Georgia, serif; }
   h1, h2, h3, .sans { font-family: Inter, Arial, sans-serif; }
   a { color: var(--accent); }
 
@@ -30,14 +30,14 @@
   p { margin:0 0 6px; }
   ul { margin:0; padding-left:16px; }
   li { margin:0 0 2px; }
-  .job, li { break-inside: avoid; }
+  li, h3 { break-inside: avoid; }
+ h3 { break-after: avoid; }
 
-  .skills { display:grid; grid-template-columns:1fr auto; }
-  .skills span:nth-child(1) { padding-right:24px; }
-  .skills > div { display:contents; }
-  .skills span { padding:4px 0; border-bottom:1px solid var(--rule); }
-  .skills span:nth-child(2) { font-family:Inter, Arial, sans-serif; font-size:8.8pt; color:var(--muted); text-align:right; }
-  .skills > div:last-child span { border-bottom:0; }
+  .skills { width:100%; border-collapse:collapse; }
+ .skills td { padding:4px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+ .skills td:last-child { padding-left:24px; font-family:Inter, Arial, sans-serif; font-size:8.8pt; color:var(--muted); text-align:right; white-space:nowrap; }
+ .skills tr:last-child td { border-bottom:0; }
+ .skills tr { break-inside: avoid; }
   .page-break { break-before: page; }
 </style>
 </head>
@@ -47,13 +47,15 @@
   <img src="portret.jpg" alt="Nemanja Joksimović">
   <div>
     <h1>Nemanja Joksimović</h1>
-    <p class="role sans">Snimatelj i dron operater · Video produkcija i AI sadržaj · 13+ godina · 30.000+ sati snimanja</p>
+    <p class="role sans">Snimatelj i dron operater · AI Filmmaker · Video produkcija i web · 13+ godina · 30.000+ sati snimanja</p>
     <div class="meta sans">
       <span>38 godina (1988)</span>
       <span>Beograd</span>
       <a href="tel:+381641113523">064 111 3523</a>
       <a href="mailto:njoksimovic88@gmail.com">njoksimovic88@gmail.com</a>
       <a href="https://nemanja-joksimovic.pages.dev">nemanja-joksimovic.pages.dev</a>
+      <a href="https://www.linkedin.com/in/nemanja-joksimovi%C4%87-5458731bb/">LinkedIn</a>
+      <span>Dostupan za rad na daljinu</span>
     </div>
   </div>
 </header>
@@ -92,33 +94,36 @@
   </div>
 
   <div class="job">
-    <h3>Sadržaj za mreže i landing stranice <small>saradnja sa manjim klijentima</small></h3>
+    <h3>Sajtovi, landing stranice i sadržaj za mreže <small>saradnja sa manjim klijentima</small></h3>
     <ul>
       <li>Snimanje i montaža vertikalnog videa (Reels, TikTok) za ugostiteljstvo i usluge.</li>
       <li>Uređivanje Instagram profila: opis, istaknute priče, plan objava.</li>
+      <li><b>R-TRANS Surčin:</b> kompletan sajt firme za prevoz robe sa carinskog terminala, od ideje do objave: tekst i dizajn, srpska i engleska verzija, poziv, WhatsApp i Viber jednim klikom, domen rtrans.rs, hosting na Cloudflare-u i praćenje poseta. Sajt održavam.</li>
       <li><b>Lacroma Beauty:</b> landing stranica sa uslugama, cenama, galerijom i zakazivanjem, uz Google Analytics i Meta piksel koji prate zakazivanje, poziv i odlazak na Instagram.</li>
       <li><b>Mount Inn Devetka, Zlatibor:</b> stranica za smeštaj, sa ponudom i kontaktom.</li>
     </ul>
   </div>
 </section>
 
-<section class="page-break">
+<section>
   <h2>Veštine</h2>
-  <div class="skills">
-    <div><span>Snimanje kamerom (TV, teren, intervju, događaj)</span><span>Napredno, 13+ godina</span></div>
-    <div><span>Dron</span><span>Operater</span></div>
-    <div><span>Vertikalni video za mreže (Reels, TikTok, Shorts)</span><span>Napredno</span></div>
-    <div><span>Montaža videa — CapCut</span><span>Napredno</span></div>
-    <div><span>Obrada fotografija — Photoshop</span><span>Napredno</span></div>
-    <div><span>Grafika i objave — Canva</span><span>Napredno</span></div>
-    <div><span>AI video i glas — HeyGen, ElevenLabs, Dreamina</span><span>Koristim</span></div>
-    <div><span>AI alati (ChatGPT, Claude) za scenarije, tekstove i analizu</span><span>Koristim svakodnevno</span></div>
-    <div><span>Izrada landing stranica uz AI alate</span><span>Koristim svakodnevno</span></div>
-    <div><span>Vođenje Instagram i TikTok profila</span><span>Manji klijenti</span></div>
-    <div><span>Plaćene kampanje — Meta Ads</span><span>Postavljanje i optimizacija</span></div>
-    <div><span>Google Analytics i Meta piksel</span><span>Postavljam, praćenje događaja</span></div>
-    <div><span>Google Business profil, Search Console, SEO</span><span>Napredno</span></div>
-  </div>
+  <table class="skills">
+    <tr><td>Snimanje kamerom (TV, teren, intervju, događaj)</td><td>Napredno, 13+ godina</td></tr>
+    <tr><td>Dron</td><td>Operater</td></tr>
+    <tr><td>Vertikalni video za mreže (Reels, TikTok, Shorts)</td><td>Napredno</td></tr>
+    <tr><td>Montaža videa — CapCut</td><td>Napredno</td></tr>
+    <tr><td>Obrada fotografija — Photoshop</td><td>Napredno</td></tr>
+    <tr><td>Grafika i objave — Canva</td><td>Napredno</td></tr>
+    <tr><td>AI video, slika i glas (AI Filmmaker) — Runway, OpenArt, HeyGen, ElevenLabs, Dreamina</td><td>Koristim</td></tr>
+    <tr><td>AI asistenti (ChatGPT, Claude, Gemini) za scenarije, tekstove, kod i analizu</td><td>Koristim svakodnevno</td></tr>
+    <tr><td>Izrada sajtova i landing stranica uz AI alate</td><td>Koristim svakodnevno</td></tr>
+    <tr><td>WordPress</td><td>Osnovni nivo, učim</td></tr>
+    <tr><td>Domen, hosting i objava — Cloudflare, Netlify, GitHub, VS Code</td><td>Postavljam i održavam</td></tr>
+    <tr><td>Vođenje Instagram i TikTok profila</td><td>Manji klijenti</td></tr>
+    <tr><td>Plaćene kampanje — Meta Ads</td><td>Postavljanje i optimizacija</td></tr>
+    <tr><td>Google Analytics i Meta piksel</td><td>Postavljam, praćenje događaja</td></tr>
+    <tr><td>Google Business profil, Search Console, SEO</td><td>Napredno</td></tr>
+  </table>
 </section>
 
 <section>

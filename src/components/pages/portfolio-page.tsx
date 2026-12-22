@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CaseStudies from "@/components/case-studies";
 import PortfolioGrid from "@/components/portfolio-grid";
 import { localePath, type Lang } from "@/lib/i18n";
 import { content } from "@/lib/site-data";
@@ -54,6 +55,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
       </section>
       <section className="section portfolio-section">
         <div className="page-wrap">
+          <CaseStudies lang={lang} />
           <PortfolioGrid lang={lang} works={content[lang].portfolioWorks} />
           <p className="work-note">{t.note}</p>
           <Link className="text-link" href={localePath(lang, "/kontakt")}>

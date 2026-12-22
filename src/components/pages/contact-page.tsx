@@ -32,6 +32,8 @@ const copy = {
       </>
     ),
     text: "Popuni formular ili mi se javi direktno. Kratak opis projekta je sasvim dovoljan za početak.",
+    remote:
+      "Dostupan sam za rad od kuće i projekte na daljinu, za klijente iz Srbije i inostranstva.",
     city: "Beograd",
     cv: "Preuzmi CV (PDF)",
   },
@@ -49,6 +51,8 @@ const copy = {
       </>
     ),
     text: "Fill in the form or contact me directly. A short description of your project is enough to start.",
+    remote:
+      "I'm available for remote work and projects with clients anywhere. Based in Belgrade, Serbia (CET).",
     city: "Belgrade, Serbia",
     cv: "Download CV (PDF, in Serbian)",
   },
@@ -77,6 +81,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
             <p className="eyebrow">{t.open}</p>
             <h2>{t.heading}</h2>
             <p>{t.text}</p>
+            <p className="contact-remote">{t.remote}</p>
             <div className="contact-details">
               <a href={profile.phoneHref}>{phone}</a>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>

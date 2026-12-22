@@ -1,6 +1,6 @@
 import type { Lang } from "@/lib/i18n";
 
-export type ServiceCategory = "snimanje" | "dron" | "reels" | "web";
+export type ServiceCategory = "snimanje" | "dron" | "reels" | "ai" | "web";
 
 export type Service = {
   category: ServiceCategory;
@@ -189,7 +189,7 @@ export const portfolioWorks: PortfolioWork[] = [
   },
   {
     title: "AI UGC reklama",
-    category: "reels",
+    category: "ai",
     image: "/videos/ai-ugc-reklama-poster.jpg",
     imageAlt: "Kadar iz uspravne AI UGC reklame sa avatarom",
     detailHref: "/portfolio/ai-ugc-reklama",
@@ -224,6 +224,7 @@ export const categoryLabels: Record<ServiceCategory, string> = {
   snimanje: "Snimanje",
   dron: "Dron",
   reels: "Reels",
+  ai: "AI video",
   web: "Web",
 };
 
@@ -399,7 +400,7 @@ export const portfolioWorksEn: PortfolioWork[] = [
   },
   {
     title: "AI UGC ad",
-    category: "reels",
+    category: "ai",
     image: "/videos/ai-ugc-reklama-poster.jpg",
     imageAlt: "A shot from a vertical AI UGC ad with an avatar",
     detailHref: "/en/portfolio/ai-ugc-ad",
@@ -434,6 +435,7 @@ export const categoryLabelsEn: Record<ServiceCategory, string> = {
   snimanje: "Filming",
   dron: "Drone",
   reels: "Reels",
+  ai: "AI video",
   web: "Web",
 };
 

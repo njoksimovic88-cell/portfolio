@@ -35,6 +35,7 @@ const copy = {
       </>
     ),
     p2: "Danas to iskustvo koristim da pomognem firmama, salonima i lokalnim biznisima da se predstave jasno i profesionalno — kroz video, kratke formate i sajtove napravljene oko njihove ponude. Radim i podkaste: postavku i snimanje sa više kamera, ton i montažu duge forme.",
+    p4: "Dostupan sam za rad od kuće i projekte na daljinu, za klijente iz Srbije i inostranstva.",
     p3: "Sajt radim od početka do kraja, pa klijent ne mora da brine ni o čemu tehničkom: tekst i dizajn, izrada mobilno prilagođene stranice, kupovina i povezivanje domena, hosting i objava, Google Analytics, Meta piksel i Cloudflare analitika, osnovni SEO i održavanje posle objave.",
     cv: "Preuzmi CV (PDF) ↓",
     experienceLabel: "Televizijsko iskustvo",
@@ -102,6 +103,7 @@ const copy = {
       </>
     ),
     p2: "Today I use that experience to help companies, salons and local businesses present themselves clearly and professionally, through video, short formats and websites built around what they offer. I also produce podcasts: multi-camera setup and filming, sound and long-form editing.",
+    p4: "I'm available for remote work and projects with clients anywhere, from Belgrade, Serbia (CET time zone).",
     p3: "I build websites from start to finish, so the client doesn't have to worry about anything technical: copy and design, a mobile-friendly build, buying and connecting the domain, hosting and launch, Google Analytics, the Meta pixel and Cloudflare analytics, basic SEO and maintenance after launch.",
     cv: "Download CV (PDF, in Serbian) ↓",
     experienceLabel: "Television experience",
@@ -185,6 +187,9 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             <p>{t.p1}</p>
             <p>{t.p2}</p>
             <p>{t.p3}</p>
+            <p>
+              <strong>{t.p4}</strong>
+            </p>
             <p>
               <a download href={profile.cvUrl}>
                 {t.cv}

@@ -14,7 +14,7 @@ function isServiceCategory(value: string): value is ServiceCategory {
   return value in content.sr.categoryLabels;
 }
 
-const categories: ServiceCategory[] = ["snimanje", "dron", "reels", "web"];
+const categories: ServiceCategory[] = ["snimanje", "dron", "reels", "ai", "web"];
 
 const labels = {
   sr: {

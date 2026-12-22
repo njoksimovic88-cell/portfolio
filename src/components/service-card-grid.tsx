@@ -3,12 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { localePath, type Lang } from "@/lib/i18n";
 import type { Service } from "@/lib/site-data";
 
 export default function ServiceCardGrid({
   services,
+  lang = "sr",
 }: {
   services: Service[];
+  lang?: Lang;
 }) {
   // Kategorije čiji se preview trenutno pušta.
   const [activePreviews, setActivePreviews] = useState<string[]>([]);
@@ -81,7 +84,7 @@ export default function ServiceCardGrid({
         <Link
           className="service-card"
           data-preview={service.previewVideo ? service.category : undefined}
-          href={`/portfolio#${service.category}`}
+          href={localePath(lang, `/portfolio#${service.category}`)}
           key={service.category}
           onBlur={() => setActivePreviews([])}
           onFocus={() => startKeyboardPreview(service.category)}
@@ -94,7 +97,9 @@ export default function ServiceCardGrid({
             <Image
               alt={
                 service.imageAlt ??
-                `Ilustrativni vizuelni placeholder za uslugu ${service.title}`
+                (lang === "en"
+                  ? `Illustrative placeholder for the ${service.title} service`
+                  : `Ilustrativni vizuelni placeholder za uslugu ${service.title}`)
               }
               fill
               loading={index === 0 ? "eager" : "lazy"}

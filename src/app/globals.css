@@ -2134,3 +2134,69 @@ body {
     font-size: 0.85rem;
   }
 }
+
+/* Izbor jezika SR / EN u zaglavlju — vidi se i na telefonu, pored menija. */
+.site-header__end {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.6rem);
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid rgb(241 237 228 / 24%);
+}
+
+.lang-switch__link {
+  min-width: 2.4rem;
+  padding: 0.55rem 0.6rem;
+  color: #c4c0b7;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-align: center;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.lang-switch__link + .lang-switch__link {
+  border-left: 1px solid rgb(241 237 228 / 24%);
+}
+
+.lang-switch__link:hover {
+  color: var(--accent);
+}
+
+.lang-switch__link[aria-current="true"] {
+  background: var(--accent);
+  color: #111210;
+}
+
+@media (max-width: 680px) {
+  .site-header__end {
+    gap: 0.6rem;
+  }
+
+  .lang-switch__link {
+    min-width: 2.2rem;
+    padding: 0.7rem 0.45rem;
+  }
+}
+
+/* Tablet: zbog dugmadi za jezik malo zbijamo meni da sve stane u jedan red. */
+@media (min-width: 681px) and (max-width: 1000px) {
+  .site-header__end,
+  .site-nav {
+    gap: 0.85rem;
+  }
+
+  .site-nav__link {
+    font-size: 0.74rem;
+  }
+
+  .site-nav__cta {
+    padding-inline: 0.7rem;
+  }
+}

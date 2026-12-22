@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { enPathFor, type Lang } from "@/lib/i18n";
 import { profile } from "@/lib/site-data";
 
 /**
@@ -13,23 +14,33 @@ export function pageMetadata({
   description,
   path,
   shareTitle,
+  lang = "sr",
 }: {
   title: string;
   description: string;
+  /** Srpska putanja stranice; za `lang: "en"` sama se prevodi u /en/... */
   path: string;
+  lang?: Lang;
   /** Kraći naslov za Viber/WhatsApp karticu; podrazumevano isto što i `title`. */
   shareTitle?: string;
 }): Metadata {
   const ogTitle = shareTitle ?? title;
+  const enPath = enPathFor(path);
+  const ownPath = lang === "en" ? enPath : path;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: ownPath,
+      // hreflang: Google zna da su srpska i engleska stranica ista stranica.
+      languages: { sr: path, en: enPath, "x-default": path },
+    },
     openGraph: {
       type: "website",
-      locale: "sr_RS",
+      locale: lang === "en" ? "en_US" : "sr_RS",
+      alternateLocale: lang === "en" ? "sr_RS" : "en_US",
       siteName: profile.name,
-      url: path,
+      url: ownPath,
       title: ogTitle,
       description,
     },

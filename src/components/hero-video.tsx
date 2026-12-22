@@ -2,16 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import type { Lang } from "@/lib/i18n";
+
 type HeroVideoProps = {
   src: string;
   poster: string;
+  lang?: Lang;
+};
+
+const labels = {
+  sr: { play: "Pusti", pause: "Pauza", playReel: "Pusti showreel", pauseReel: "Pauziraj showreel" },
+  en: { play: "Play", pause: "Pause", playReel: "Play showreel", pauseReel: "Pause showreel" },
 };
 
 /**
  * Showreel iza naslova. Pušta se samo kad je hero vidljiv i kartica aktivna,
  * poštuje „smanji pokrete" (ostaje poster) i ima vidljivo dugme za pauzu.
  */
-export default function HeroVideo({ src, poster }: HeroVideoProps) {
+export default function HeroVideo({ src, poster, lang = "sr" }: HeroVideoProps) {
+  const t = labels[lang];
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -90,10 +99,10 @@ export default function HeroVideo({ src, poster }: HeroVideoProps) {
           type="button"
           className="hero__video-toggle"
           onClick={toggle}
-          aria-label={paused ? "Pusti showreel" : "Pauziraj showreel"}
+          aria-label={paused ? t.playReel : t.pauseReel}
         >
           <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
-          {paused ? "Pusti" : "Pauza"}
+          {paused ? t.play : t.pause}
         </button>
       )}
     </>

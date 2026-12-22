@@ -6,16 +6,22 @@ type StatCounterProps = {
   value: number;
   suffix?: string;
   label: string;
+  /** Format broja: „30.000" (sr) ili "30,000" (en). */
+  locale?: string;
 };
-
-const format = (n: number) => n.toLocaleString("sr-RS");
 
 /**
  * Broj koji se jednom odbroji kad uđe u ekran (obrazac 21st „Number Ticker").
  * Server i „smanji pokrete" odmah prikazuju konačnu vrednost; animacija piše
  * direktno u DOM da ne bi pravila render po frejmu.
  */
-export default function StatCounter({ value, suffix = "", label }: StatCounterProps) {
+export default function StatCounter({
+  value,
+  suffix = "",
+  label,
+  locale = "sr-RS",
+}: StatCounterProps) {
+  const format = (n: number) => n.toLocaleString(locale);
   const numberRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -24,7 +30,7 @@ export default function StatCounter({ value, suffix = "", label }: StatCounterPr
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const write = (n: number) => {
-      el.textContent = `${format(n)}${suffix}`;
+      el.textContent = `${n.toLocaleString(locale)}${suffix}`;
     };
     let frame = 0;
     write(0);
@@ -51,7 +57,7 @@ export default function StatCounter({ value, suffix = "", label }: StatCounterPr
       cancelAnimationFrame(frame);
       write(value);
     };
-  }, [value, suffix]);
+  }, [value, suffix, locale]);
 
   return (
     <div className="stat">

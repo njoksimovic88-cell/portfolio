@@ -3,29 +3,51 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { Lang } from "@/lib/i18n";
 import {
-  categoryLabels,
+  content,
   type PortfolioWork,
   type ServiceCategory,
 } from "@/lib/site-data";
 
 function isServiceCategory(value: string): value is ServiceCategory {
-  return value in categoryLabels;
+  return value in content.sr.categoryLabels;
 }
 
-const filters: Array<{ value: ServiceCategory | "sve"; label: string }> = [
-  { value: "sve", label: "Svi radovi" },
-  { value: "snimanje", label: "Snimanje" },
-  { value: "dron", label: "Dron" },
-  { value: "reels", label: "Reels" },
-  { value: "web", label: "Web" },
-];
+const categories: ServiceCategory[] = ["snimanje", "dron", "reels", "web"];
+
+const labels = {
+  sr: {
+    all: "Svi radovi",
+    filter: "Filter radova po kategoriji",
+    open: "Otvori projekat",
+    newTab: "novi tab",
+    placeholder: "Ilustrativni placeholder za rad",
+    featured: "Najnoviji projekat",
+  },
+  en: {
+    all: "All work",
+    filter: "Filter work by category",
+    open: "Open project",
+    newTab: "new tab",
+    placeholder: "Illustrative placeholder for",
+    featured: "Latest project",
+  },
+};
 
 export default function PortfolioGrid({
   works,
+  lang = "sr",
 }: {
   works: PortfolioWork[];
+  lang?: Lang;
 }) {
+  const t = labels[lang];
+  const categoryLabels = content[lang].categoryLabels;
+  const filters: Array<{ value: ServiceCategory | "sve"; label: string }> = [
+    { value: "sve", label: t.all },
+    ...categories.map((value) => ({ value, label: categoryLabels[value] })),
+  ];
   const [filter, setFilter] = useState<ServiceCategory | "sve">("sve");
   const [activePreview, setActivePreview] = useState<string | null>(null);
 
@@ -94,7 +116,7 @@ export default function PortfolioGrid({
 
   return (
     <>
-      <div aria-label="Filter radova po kategoriji" className="filter-list">
+      <div aria-label={t.filter} className="filter-list">
         {filters.map((item) => (
           <button
             aria-pressed={filter === item.value}
@@ -128,7 +150,7 @@ export default function PortfolioGrid({
               <Image
                 alt={
                   work.imageAlt ??
-                  `Ilustrativni placeholder za rad: ${work.title}`
+                  `${t.placeholder}: ${work.title}`
                 }
                 fill
                 sizes={
@@ -153,13 +175,13 @@ export default function PortfolioGrid({
               ) : null}
               {work.detailHref ? (
                 <Link
-                  aria-label={`Otvori projekat ${work.title}`}
+                  aria-label={`${t.open} ${work.title}`}
                   className="work-card__media-link"
                   href={work.detailHref}
                 />
               ) : work.externalHref ? (
                 <a
-                  aria-label={`Otvori projekat ${work.title} (novi tab)`}
+                  aria-label={`${t.open} ${work.title} (${t.newTab})`}
                   className="work-card__media-link"
                   href={work.externalHref}
                   rel="noreferrer"
@@ -168,7 +190,7 @@ export default function PortfolioGrid({
               ) : null}
               <span className="work-card__kind">{work.kind}</span>
               {work.featured ? (
-                <span className="work-card__badge">Najnoviji projekat</span>
+                <span className="work-card__badge">{t.featured}</span>
               ) : null}
               {work.kind === "video" && activePreview !== work.title ? (
                 <span aria-hidden="true" className="work-card__play">

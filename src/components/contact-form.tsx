@@ -1,11 +1,64 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { Lang } from "@/lib/i18n";
 import { profile } from "@/lib/site-data";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function ContactForm() {
+const labels = {
+  sr: {
+    fillIn: "Popuni ime, email i poruku pre slanja.",
+    notConnected: "Poruka nije poslata — forma još nije povezana sa mejlom.",
+    timeout:
+      "Poruka nije poslata — servis ne odgovara. Pokušaj ponovo za minut, ili mi piši direktno.",
+    failed:
+      "Poruka nije poslata. Proveri internet i pokušaj ponovo, ili mi piši direktno.",
+    sentTitle: "Poruka je poslata",
+    thanks: "Hvala! Javiću ti se u najkraćem roku, obično istog dana.",
+    again: "Pošalji novu poruku",
+    name: "Ime",
+    namePh: "Kako se zoveš?",
+    email: "Email",
+    emailPh: "ime@firma.rs",
+    phone: "Telefon",
+    message: "Poruka",
+    messagePh: "Reci mi ukratko šta ti je potrebno.",
+    honey: "Ne popunjavaj",
+    sending: "Šaljem…",
+    send: "Pošalji upit",
+    viaEmail: "Pošalji mejlom",
+    orCall: "ili pozovi",
+    hint: "Poruka stiže direktno na moj mejl. Odgovaram obično istog dana.",
+  },
+  en: {
+    fillIn: "Please fill in your name, email and message before sending.",
+    notConnected: "The message was not sent. The form is not connected to email yet.",
+    timeout:
+      "The message was not sent because the service is not responding. Try again in a minute, or write to me directly.",
+    failed:
+      "The message was not sent. Check your connection and try again, or write to me directly.",
+    sentTitle: "Message sent",
+    thanks: "Thank you! I'll get back to you soon, usually the same day.",
+    again: "Send another message",
+    name: "Name",
+    namePh: "What's your name?",
+    email: "Email",
+    emailPh: "name@company.com",
+    phone: "Phone",
+    message: "Message",
+    messagePh: "Tell me briefly what you need.",
+    honey: "Do not fill in",
+    sending: "Sending…",
+    send: "Send enquiry",
+    viaEmail: "Send by email",
+    orCall: "or call",
+    hint: "Your message comes straight to my email. I usually reply the same day.",
+  },
+};
+
+export default function ContactForm({ lang = "sr" }: { lang?: Lang }) {
+  const t = labels[lang];
   const [status, setStatus] = useState<Status>("idle");
   const [notice, setNotice] = useState("");
   const [mailtoHref, setMailtoHref] = useState(`mailto:${profile.email}`);
@@ -24,7 +77,7 @@ export default function ContactForm() {
 
     if (!name || !email || !message) {
       setStatus("error");
-      setNotice("Popuni ime, email i poruku pre slanja.");
+      setNotice(t.fillIn);
       return;
     }
 
@@ -36,7 +89,7 @@ export default function ContactForm() {
       return;
     }
 
-    const subject = `Upit za saradnju — ${name}`;
+    const subject = `Upit za saradnju${lang === "en" ? " (EN)" : ""} — ${name}`;
     setMailtoHref(
       `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
         `Ime: ${name}\nEmail: ${email}\nTelefon: ${phone || "Nije naveden"}\n\nPoruka:\n${message}`,
@@ -45,7 +98,7 @@ export default function ContactForm() {
 
     if (!profile.contactAccessKey) {
       setStatus("error");
-      setNotice("Poruka nije poslata — forma još nije povezana sa mejlom.");
+      setNotice(t.notConnected);
       return;
     }
 
@@ -69,6 +122,7 @@ export default function ContactForm() {
           Ime: name,
           Email: email,
           Telefon: phone || "Nije naveden",
+          Jezik: lang === "en" ? "engleski (EN)" : "srpski (SR)",
           Poruka: message,
         }),
       });
@@ -86,8 +140,8 @@ export default function ContactForm() {
       setStatus("error");
       setNotice(
         controller.signal.aborted
-          ? "Poruka nije poslata — servis ne odgovara. Pokušaj ponovo za minut, ili mi piši direktno."
-          : "Poruka nije poslata. Proveri internet i pokušaj ponovo, ili mi piši direktno.",
+          ? t.timeout
+          : t.failed,
       );
     } finally {
       window.clearTimeout(timeout);
@@ -97,16 +151,16 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div className="contact-form contact-form--sent" role="status">
-        <p className="eyebrow">Poruka je poslata</p>
+        <p className="eyebrow">{t.sentTitle}</p>
         <p className="contact-form__thanks">
-          Hvala! Javiću ti se u najkraćem roku, obično istog dana.
+          {t.thanks}
         </p>
         <button
           className="button button--outline"
           type="button"
           onClick={() => setStatus("idle")}
         >
-          Pošalji novu poruku
+          {t.again}
         </button>
       </div>
     );
@@ -122,30 +176,30 @@ export default function ContactForm() {
       onSubmit={submitForm}
     >
       <div className="form-field">
-        <label htmlFor="contact-name">Ime</label>
+        <label htmlFor="contact-name">{t.name}</label>
         <input
           autoComplete="name"
           disabled={sending}
           id="contact-name"
           name="name"
-          placeholder="Kako se zoveš?"
+          placeholder={t.namePh}
           required
         />
       </div>
       <div className="form-field">
-        <label htmlFor="contact-email">Email</label>
+        <label htmlFor="contact-email">{t.email}</label>
         <input
           autoComplete="email"
           disabled={sending}
           id="contact-email"
           name="email"
-          placeholder="ime@firma.rs"
+          placeholder={t.emailPh}
           required
           type="email"
         />
       </div>
       <div className="form-field">
-        <label htmlFor="contact-phone">Telefon</label>
+        <label htmlFor="contact-phone">{t.phone}</label>
         <input
           autoComplete="tel"
           disabled={sending}
@@ -156,29 +210,29 @@ export default function ContactForm() {
         />
       </div>
       <div className="form-field">
-        <label htmlFor="contact-message">Poruka</label>
+        <label htmlFor="contact-message">{t.message}</label>
         <textarea
           disabled={sending}
           id="contact-message"
           name="message"
-          placeholder="Reci mi ukratko šta ti je potrebno."
+          placeholder={t.messagePh}
           required
           rows={4}
         />
       </div>
       {/* Zamka za botove — ljudi je ne vide */}
       <div aria-hidden="true" className="form-honeypot">
-        <label htmlFor="contact-honey">Ne popunjavaj</label>
+        <label htmlFor="contact-honey">{t.honey}</label>
         <input autoComplete="off" id="contact-honey" name="_honey" tabIndex={-1} />
       </div>
       <button className="button button--accent" disabled={sending} type="submit">
         {sending ? (
           <>
-            <span aria-hidden="true" className="button__spinner" /> Šaljem…
+            <span aria-hidden="true" className="button__spinner" /> {t.sending}
           </>
         ) : (
           <>
-            Pošalji upit <span aria-hidden="true">↗</span>
+            {t.send} <span aria-hidden="true">↗</span>
           </>
         )}
       </button>
@@ -186,15 +240,15 @@ export default function ContactForm() {
         {status === "error" ? (
           <>
             {notice}{" "}
-            {notice.startsWith("Poruka nije") ? (
+            {notice !== t.fillIn ? (
               <>
-                <a href={mailtoHref}>Pošalji mejlom</a> ili pozovi{" "}
+                <a href={mailtoHref}>{t.viaEmail}</a> {t.orCall}{" "}
                 <a href={profile.phoneHref}>{profile.phone}</a>.
               </>
             ) : null}
           </>
         ) : (
-          "Poruka stiže direktno na moj mejl. Odgovaram obično istog dana."
+          t.hint
         )}
       </p>
     </form>

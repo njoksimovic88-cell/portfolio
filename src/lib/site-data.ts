@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+
 export type ServiceCategory = "snimanje" | "dron" | "reels" | "web";
 
 export type Service = {
@@ -20,7 +22,8 @@ export type PortfolioWork = {
   detailHref?: string;
   /** Spoljni link (Drive, živ sajt) — otvara se u novom tabu. */
   externalHref?: string;
-  kind: "video" | "fotografija" | "landing stranica" | "sajt";
+  /** Vrsta rada, na jeziku stranice (npr. „video", „sajt" / "website"). */
+  kind: string;
   description: string;
   /** Istaknut rad: prikazuje se prvi, preko cele širine, sa oznakom. */
   featured?: boolean;
@@ -261,3 +264,231 @@ export const stats: { value: number; suffix: string; label: string }[] = [
   { value: 13, suffix: "+", label: "godina iza kamere" },
   { value: 30000, suffix: "+", label: "sati snimanja" },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Engleska verzija sadržaja (stranice pod /en).                       */
+/* Kad menjaš tekst gore na srpskom, promeni i ovde.                    */
+/* ------------------------------------------------------------------ */
+
+export const servicesEn: Service[] = [
+  {
+    category: "snimanje",
+    title: "Filming",
+    shortDescription: "Video that tells your story.",
+    description:
+      "Promotional and brand video that presents your business clearly. From planning the shots to the final edit, made for the channel where people will watch it.",
+    image: "/media/previews/snimanje-poster.jpg",
+    imageAlt: "A host in a studio kitchen during a TV show shoot",
+    previewVideo: "/media/previews/snimanje.mp4",
+    symbol: "◉",
+  },
+  {
+    category: "dron",
+    title: "Drone",
+    shortDescription: "A view from a whole new angle.",
+    description:
+      "Aerial footage to promote places, buildings and events. Every flight is planned around the location and the rules that apply there.",
+    image: "/images/dron-ada-marina.jpg",
+    imageAlt: "Aerial view of the marina at Ada Ciganlija, Belgrade",
+    previewVideo: "/media/previews/dron.mp4",
+    symbol: "⌁",
+  },
+  {
+    category: "reels",
+    title: "Reels",
+    shortDescription: "Short format. Strong impression.",
+    description:
+      "Vertical video for social media: dynamic editing, a clear message and a format ready to post on Instagram, TikTok and other channels.",
+    image: "/media/previews/reels-poster.jpg",
+    imageAlt: "Vertical shot of a presenter for social media",
+    previewVideo: "/media/previews/reels.mp4",
+    symbol: "▷",
+  },
+  {
+    category: "web",
+    title: "Web",
+    shortDescription: "A website that brings enquiries, and measures them.",
+    description:
+      "I take care of the whole website: copy, design and a mobile-friendly build, buying and connecting the domain, hosting and launch. I set up Google Analytics, the Meta pixel or Cloudflare analytics, so you know how many people call and write. After launch I maintain the site and update content when needed. A Meta Ads campaign can bring in new visitors.",
+    image: "/media/previews/web-poster.jpg",
+    imageAlt: "The Lacroma Beauty landing page on a phone screen",
+    previewVideo: "/media/previews/web.mp4",
+    symbol: "↗",
+  },
+];
+
+export const portfolioWorksEn: PortfolioWork[] = [
+  {
+    title: "R-TRANS Surčin – company website",
+    category: "web",
+    image: "/images/r-trans.jpg",
+    imageAlt:
+      "R-TRANS Surčin home page: vans at the customs terminal and call buttons",
+    externalHref: "https://rtrans.rs",
+    kind: "website",
+    featured: true,
+    description:
+      "A complete website for a goods transport company at the customs terminal, from idea to launch: copy and design, Serbian and English versions, one-tap call, WhatsApp and Viber, the rtrans.rs domain, hosting on Cloudflare and visitor tracking. The site is live, and I maintain it.",
+  },
+  {
+    title: "Ada Ciganlija from above",
+    category: "dron",
+    image: "/images/dron-ada-marina.jpg",
+    imageAlt: "Aerial view of the marina at Ada Ciganlija, Belgrade",
+    detailHref: "/en/portfolio/ada-ciganlija",
+    kind: "photography",
+    description: "A gallery of drone photos over Ada Ciganlija in Belgrade.",
+  },
+  {
+    title: "Miris kuhinje – cooking show pilot",
+    category: "snimanje",
+    image: "/videos/miris-kuhinje-poster.jpg",
+    imageAlt: "Poster for the Miris kuhinje cooking show pilot",
+    previewVideo: "/videos/miris-kuhinje-kartica.mp4",
+    detailHref: "/en/portfolio/miris-kuhinje",
+    kind: "video",
+    description:
+      "A full episode in a studio kitchen: preparation, close-ups, plating the main course and dessert.",
+  },
+  {
+    title: "Filming around the world",
+    category: "snimanje",
+    image: "/images/svet/njujork.jpg",
+    imageAlt: "Brooklyn Bridge and Manhattan in New York",
+    detailHref: "/en/portfolio/world",
+    kind: "photography",
+    description:
+      "Eleven cities on three continents, from New York and Washington to Beijing and New Delhi. Photos from work trips.",
+  },
+  {
+    title: "Belgrade Marathon – medal engraving",
+    category: "snimanje",
+    image: "/videos/beogradski-maraton-poster.jpg",
+    imageAlt: "Close-up of an engraved Belgrade Marathon medal",
+    previewVideo: "/videos/beogradski-maraton-kartica.mp4",
+    externalHref:
+      "https://drive.google.com/file/d/1m-DAZ9acHcL33CN_mrAA83_UI9u6_UGu/view",
+    kind: "video",
+    description:
+      "A brand activation for Powerade and TechnoGroup: runners, the stand, the machine at work and a close-up of the medal.",
+  },
+  {
+    title: "Yettel – branded video",
+    category: "snimanje",
+    image: "/videos/yettel-poster.jpg",
+    imageAlt: "A presenter on the street, a shot from a branded video for Yettel",
+    previewVideo: "/videos/yettel-kartica.mp4",
+    externalHref:
+      "https://drive.google.com/file/d/1wy-krGJ4LUlxaAp0SzUujGO14jKtreFB/view",
+    kind: "video",
+    description:
+      "A video with a presenter on location, with transitions to graphics and on-screen text.",
+  },
+  {
+    title: "Science and Technology Park Belgrade",
+    category: "dron",
+    image: "/videos/ntp-beograd-poster.jpg",
+    imageAlt: "Drone shot over the Science and Technology Park and Belgrade",
+    previewVideo: "/videos/ntp-beograd-kartica.mp4",
+    externalHref:
+      "https://drive.google.com/file/d/1Q1vB2X9IjsOpoFzkcfhvusCbr5XQx64x/view",
+    kind: "video",
+    description:
+      "The Rising Stars conference: panels, exhibitors and the audience, with drone footage.",
+  },
+  {
+    title: "AI UGC ad",
+    category: "reels",
+    image: "/videos/ai-ugc-reklama-poster.jpg",
+    imageAlt: "A shot from a vertical AI UGC ad with an avatar",
+    detailHref: "/en/portfolio/ai-ugc-ad",
+    kind: "video",
+    description:
+      "A vertical ad for Reels and TikTok: script, AI voice-over in ElevenLabs and an avatar in HeyGen.",
+  },
+  {
+    title: "Lacroma Beauty – landing page",
+    category: "web",
+    image: "/media/previews/web-poster.jpg",
+    imageAlt: "The Lacroma Beauty landing page on a phone screen",
+    previewVideo: "/media/previews/web.mp4",
+    externalHref: "https://lacroma-beauty.netlify.app",
+    kind: "landing page",
+    description:
+      "Services, prices, a gallery and appointment booking, with Google Analytics and the Meta pixel. The page is live.",
+  },
+  {
+    title: "Mount Inn Devetka, Zlatibor – landing page",
+    category: "web",
+    image: "/images/mount-inn.jpg",
+    imageAlt: "Mount Inn Devetka apartment on Zlatibor",
+    externalHref: "https://apartman-zlatibor-centar.netlify.app",
+    kind: "landing page",
+    description:
+      "A page for an apartment on Zlatibor: gallery, offer, map and quick enquiries via WhatsApp and Viber. The page is live.",
+  },
+];
+
+export const categoryLabelsEn: Record<ServiceCategory, string> = {
+  snimanje: "Filming",
+  dron: "Drone",
+  reels: "Reels",
+  web: "Web",
+};
+
+export const adaCiganlijaGalleryEn = [
+  {
+    src: "/images/dron-ada-camac.jpg",
+    alt: "A single boat seen from above over turquoise water",
+    caption: "A boat from above",
+  },
+  {
+    src: "/images/dron-ada-dva-camca.jpg",
+    alt: "Two boats seen from above on the water",
+    caption: "Two boats on the water",
+  },
+  {
+    src: "/images/dron-ada-marina.jpg",
+    alt: "The marina at Ada Ciganlija seen from above",
+    caption: "The marina at Ada Ciganlija",
+  },
+];
+
+export const svetGalleryEn = [
+  { src: "/images/svet/njujork.jpg", alt: "Brooklyn Bridge and the Manhattan skyline", caption: "New York — Brooklyn Bridge" },
+  { src: "/images/svet/vasington.jpg", alt: "The Capitol dome behind the trees", caption: "Washington — the Capitol" },
+  { src: "/images/svet/pariz.jpg", alt: "The Eiffel Tower at dusk above Paris rooftops", caption: "Paris" },
+  { src: "/images/svet/glazgov.jpg", alt: "The River Clyde in Glasgow at dusk, with a crane and concert halls", caption: "Glasgow" },
+  { src: "/images/svet/kijev.jpg", alt: "St Andrew's Church above the greenery", caption: "Kyiv — St Andrew's Church" },
+  { src: "/images/svet/jerusalim.jpg", alt: "Rooftops of the Old City of Jerusalem", caption: "Jerusalem — the Old City" },
+  { src: "/images/svet/delhi.jpg", alt: "A busy street with rickshaws in New Delhi", caption: "New Delhi" },
+  { src: "/images/svet/peking.jpg", alt: "The gate of the Forbidden City museum", caption: "Beijing — the Forbidden City" },
+  { src: "/images/svet/kineski-zid.jpg", alt: "The Great Wall of China stretching over green hills", caption: "The Great Wall of China" },
+  { src: "/images/svet/sangaj.jpg", alt: "Shanghai skyscrapers lit up at night, reflected in the river", caption: "Shanghai" },
+  { src: "/images/svet/kjoto.jpg", alt: "A pagoda in Kyoto behind cherry blossoms", caption: "Kyoto" },
+];
+
+export const statsEn: typeof stats = [
+  { value: 13, suffix: "+", label: "years behind the camera" },
+  { value: 30000, suffix: "+", label: "hours of filming" },
+];
+
+/** Sadržaj za izabrani jezik. */
+export const content = {
+  sr: {
+    services,
+    portfolioWorks,
+    categoryLabels,
+    adaCiganlijaGallery,
+    svetGallery,
+    stats,
+  },
+  en: {
+    services: servicesEn,
+    portfolioWorks: portfolioWorksEn,
+    categoryLabels: categoryLabelsEn,
+    adaCiganlijaGallery: adaCiganlijaGalleryEn,
+    svetGallery: svetGalleryEn,
+    stats: statsEn,
+  },
+} satisfies Record<Lang, unknown>;

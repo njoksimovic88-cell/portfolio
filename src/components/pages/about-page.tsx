@@ -45,6 +45,8 @@ const copy = {
     ],
     skillsTitle: "Veštine",
     skills: [
+      "WordPress",
+      "SEO",
       "Snimanje",
       "Dron",
       "Vertikalni video",
@@ -58,7 +60,6 @@ const copy = {
       "Domen i hosting",
       "Cloudflare",
       "Netlify",
-      "Osnovni SEO",
       "Održavanje sajta",
       "Meta Ads",
       "Google Analytics",
@@ -101,6 +102,8 @@ const copy = {
     ],
     skillsTitle: "Skills",
     skills: [
+      "WordPress",
+      "SEO",
       "Filming",
       "Drone",
       "Vertical video",
@@ -114,7 +117,6 @@ const copy = {
       "Domain and hosting",
       "Cloudflare",
       "Netlify",
-      "Basic SEO",
       "Website maintenance",
       "Meta Ads",
       "Google Analytics",

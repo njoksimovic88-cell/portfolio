@@ -2329,13 +2329,3 @@ body {
   row-gap: 0.5rem;
 }
 
-/* Početna: showreel sa zvukom odmah ispod vrha strane. */
-.showreel-section {
-  padding-bottom: 0;
-}
-
-.showreel-section__title {
-  margin: 0.8rem 0 1.8rem;
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-  line-height: 1.12;
-}

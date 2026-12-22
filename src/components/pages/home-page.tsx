@@ -53,10 +53,6 @@ const copy = {
       "Dostupan za rad na daljinu",
     ],
     scroll: "Skroluj",
-    reelEyebrow: "Showreel",
-    reelTitle: "Najbolji kadrovi na jednom mestu.",
-    reelLabel: "Showreel Nemanje Joksimovića",
-    noVideo: "Vaš pregledač ne podržava reprodukciju ovog video snimka.",
     servicesEyebrow: "Šta mogu da uradim za tebe",
     servicesTitle: "Sadržaj koji radi.",
     servicesSub: "Od kamere do klika.",
@@ -110,10 +106,6 @@ const copy = {
       "Available for remote work",
     ],
     scroll: "Scroll",
-    reelEyebrow: "Showreel",
-    reelTitle: "My best shots in one place.",
-    reelLabel: "Nemanja Joksimović showreel",
-    noVideo: "Your browser does not support playing this video.",
     servicesEyebrow: "What I can do for you",
     servicesTitle: "Content that works.",
     servicesSub: "From camera to click.",
@@ -190,31 +182,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
             ))}
           </div>
         </div>
-        <a className="hero__scroll" href="#showreel">
+        <a className="hero__scroll" href="#usluge">
           <span className="hero__scroll-line" />
           {t.scroll}
         </a>
         <span className="hero__index" aria-hidden="true">
-          01 / 05
+          01 / 04
         </span>
-      </section>
-
-      <section className="section showreel-section" id="showreel">
-        <div className="page-wrap">
-          <p className="eyebrow">{t.reelEyebrow}</p>
-          <h2 className="showreel-section__title">{t.reelTitle}</h2>
-          <video
-            aria-label={t.reelLabel}
-            className="project-video showreel-section__video"
-            controls
-            playsInline
-            poster={profile.showreelFullPoster}
-            preload="none"
-          >
-            <source src={profile.showreelFullVideo} type="video/mp4" />
-            {t.noVideo}
-          </video>
-        </div>
       </section>
 
       <section className="section services-section" id="usluge">

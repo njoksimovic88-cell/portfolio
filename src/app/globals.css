@@ -2200,3 +2200,46 @@ body {
     padding-inline: 0.7rem;
   }
 }
+
+/* Početna: veštine kao naslovi umesto opisnog pasusa ispod naslova. */
+.hero__skills {
+  display: flex;
+  max-width: 640px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__skill {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(241 237 228 / 26%);
+  background: rgb(9 10 9 / 55%);
+  color: #f1ede4;
+  font-size: 0.82rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  backdrop-filter: blur(6px);
+}
+
+/* AI Filmmaker i WordPress — istaknuti akcentom. */
+.hero__skill:nth-child(3),
+.hero__skill:nth-child(6) {
+  border-color: rgb(213 107 70 / 70%);
+  color: #f3b79f;
+}
+
+@media (max-width: 680px) {
+  .hero__skills {
+    max-width: none;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+
+  .hero__skill {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.74rem;
+  }
+}

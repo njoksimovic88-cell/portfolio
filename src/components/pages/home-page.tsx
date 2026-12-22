@@ -30,8 +30,19 @@ const copy = {
         Video i sajt koji donose <em>klijente.</em>
       </>
     ),
-    intro:
-      "Snimam promotivne video zapise, dron i Reels, i pravim sajtove — od teksta i dizajna do domena, hostinga i analitike. Sve na jednom mestu, od ideje do objave.",
+    skillsLabel: "Šta radim",
+    skills: [
+      "Snimatelj",
+      "Dron operater",
+      "AI Filmmaker",
+      "Reels i vertikalni video",
+      "Montaža",
+      "WordPress",
+      "Web dizajn i landing stranice",
+      "SEO",
+      "Meta Ads",
+      "Google Analytics i Meta piksel",
+    ],
     seeWork: "Pogledaj radove",
     contact: "Kontakt",
     cv: "Preuzmi CV",
@@ -67,8 +78,19 @@ const copy = {
         Video and websites that bring <em>clients.</em>
       </>
     ),
-    intro:
-      "I film promotional videos, drone footage and Reels, and I build websites, from copy and design to domain, hosting and analytics. Everything in one place, from idea to launch.",
+    skillsLabel: "What I do",
+    skills: [
+      "Videographer",
+      "Drone operator",
+      "AI Filmmaker",
+      "Reels and vertical video",
+      "Video editing",
+      "WordPress",
+      "Web design and landing pages",
+      "SEO",
+      "Meta Ads",
+      "Google Analytics and Meta pixel",
+    ],
     seeWork: "See my work",
     contact: "Contact",
     cv: "Download CV",
@@ -123,7 +145,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {t.headline}
             </span>
           </h1>
-          <p className="hero__description">{t.intro}</p>
+          <ul aria-label={t.skillsLabel} className="hero__skills">
+            {t.skills.map((skill) => (
+              <li className="hero__skill" key={skill}>
+                {skill}
+              </li>
+            ))}
+          </ul>
           <div className="hero__actions">
             <Link className="button button--accent" href={localePath(lang, "/portfolio")}>
               {t.seeWork} <span aria-hidden="true">↗</span>

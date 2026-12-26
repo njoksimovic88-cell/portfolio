@@ -190,7 +190,9 @@ export default function PortfolioGrid({
               ) : null}
               <span className="work-card__kind">{work.kind}</span>
               {work.featured ? (
-                <span className="work-card__badge">{t.featured}</span>
+                <span className="work-card__badge">
+                  {work.badge ?? t.featured}
+                </span>
               ) : null}
               {work.kind === "video" && activePreview !== work.title ? (
                 <span aria-hidden="true" className="work-card__play">

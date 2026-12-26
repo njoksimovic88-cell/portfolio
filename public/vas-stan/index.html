@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaš stan</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo sajt građevinske firme: zgrada nastaje na skrol, birate sprat i obilazite stan.">
+<meta property="og:title" content="Vaš stan">
+<meta property="og:description" content="Skrolujte i pogledajte kako je nastao vaš stan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nemanja-joksimovic.pages.dev/vas-stan/">
+<meta property="og:image" content="https://nemanja-joksimovic.pages.dev/images/vas-stan.jpg">
+<meta name="claude:search" content="3D sajt građevinske firme (izmišljena firma, demo). Skrolovanjem se zgrada gradi od temelja do fasade, bira se sprat, pa se ulazi u stan na vrhu i izlazi na terasu u sumrak. Scroll-driven 3D building walkthrough, real estate and construction landing page.">
+<link rel="preload" as="font" type="font/woff2" href="fontovi/marcellus-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:Marcellus;src:url(fontovi/marcellus-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Marcellus;src:url(fontovi/marcellus-latin-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF}
+@font-face{font-family:Figtree;src:url(fontovi/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Figtree;src:url(fontovi/figtree-latin-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF}
+:root{--nas:Marcellus,"Palatino Linotype",Georgia,serif;color-scheme:light;--ink:#1c1a19;--red:#a93a25;--paper:#fff;--soft:#eceae7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h1,h2,h3,#opis strong,#izbliza figcaption b,#kvalitet dt,#kontakt dd,header b{font-family:var(--nas);font-weight:400;font-synthesis:none}
+h1,h2{line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,54px)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(5vw,20px);color:#fff;background:linear-gradient(#1c1a1999,#1c1a1900)}
+header.pun{background:var(--ink)}
+header b{font-size:26px}
+header nav{display:flex;gap:22px}
+header a{text-decoration:none;min-height:44px;display:flex;align-items:center;text-shadow:0 1px 6px #0006}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:620px){header nav a:not(:last-child){display:none}}
+#obilazak{height:1050vh;position:relative;background:#a9b6c4}
+#platno{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#scena{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s}
+#scena.on{opacity:1}
+.slika{position:absolute;max-width:none;opacity:0;transition:opacity .3s;pointer-events:none}
+.slika.on{opacity:1;transition-duration:.55s}
+#obrub{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s}
+#obrub.on{opacity:1}
+#obrub polygon{fill:#fff;fill-opacity:.34;stroke:#fff;stroke-width:3;stroke-linejoin:round}
+#platno.soba{cursor:grab}#platno.soba:active{cursor:grabbing}
+#platno::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1c1a1994,#1c1a1900 46%),linear-gradient(0deg,#1c1a1973,#1c1a1900 32%)}
+#obilazak article{position:absolute;z-index:2;left:max(5vw,20px);bottom:clamp(40px,9vh,96px);width:min(440px,calc(100vw - 40px));color:#fff;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility .35s}
+#obilazak article.on{opacity:1;visibility:visible;transform:none}
+article h1{font-size:clamp(40px,5.4vw,68px)}
+article h2{font-size:clamp(31px,3.7vw,48px)}
+article p{margin-top:14px;max-width:44ch;text-shadow:0 1px 8px #0007}
+.go{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 22px;background:#fff;color:var(--ink);border:0;font-weight:600;text-decoration:none}
+.go:hover{background:var(--red);color:#fff}
+#spratovi{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:18px}
+#spratovi button{height:46px;border:1px solid #fff9;background:#1c1a1966;color:#fff;font-weight:600;padding:0}
+#spratovi button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#spratovi button:hover{border-color:#fff;background:#1c1a19cc;color:#fff}
+#opis{margin-top:14px;min-height:76px}
+#stanovi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;min-height:64px}
+#stanovi button{min-height:64px;padding:8px 12px;text-align:left;border:1px solid #fff9;background:#1c1a1980;color:#fff;font-size:15px;line-height:1.35}
+#stanovi b{display:block;font-size:17px}
+#stanovi button:hover{border-color:#fff}
+#stanovi [aria-pressed=true]{background:#fff;color:var(--ink)}
+#obidji{margin-top:12px}
+.slika.mir{transform:scaleX(-1)}
+#opis strong{display:block;font-size:26px;line-height:1.3}
+#nivoi{position:absolute;z-index:3;right:max(2.4vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;color:#fff}
+#nivoi button{background:none;border:0;padding:0 2px;height:44px;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:14px;text-shadow:0 1px 6px #0009}
+#nivoi button::after{content:"";width:16px;height:2px;background:#fff;opacity:.65}
+#nivoi span{opacity:0;transition:opacity .2s}
+#nivoi button:hover span,#nivoi [aria-current=step] span{opacity:1}
+#nivoi [aria-current=step]::after{width:30px;height:4px;opacity:1}
+@media(max-height:480px){#nivoi{display:none}#obilazak article{bottom:20px}}
+@media(max-width:820px){
+ #platno::after{background:linear-gradient(0deg,#1c1a19e6 8%,#1c1a1900 62%)}
+ #obilazak article{bottom:28px}
+ article p{font-size:16px;margin-top:10px}
+ #opis{min-height:0;margin-top:10px}#spratovi{margin-top:12px}#stanovi{min-height:58px}#stanovi button{min-height:58px;padding:6px 10px}#obidji{width:100%;justify-content:center;margin-top:8px}
+ #nivoi{top:38%}#nivoi button{height:32px}#nivoi span{display:none}
+}
+</style>
+<header>
+  <b>Vaš stan</b>
+  <nav aria-label="Glavni meni"><a href="#obilazak">Zgrada</a><a href="#rad">Kako radimo</a><a href="#kvalitet">Šta ugrađujemo</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+
+<main>
+<section id="obilazak" aria-label="Obilazak zgrade">
+  <div id="platno">
+    <canvas id="scena" role="img" aria-label="3D prikaz stambene zgrade od osam etaža na obali reke, od gradilišta do uređenog stana"></canvas>
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="slike/m0.webp"><img class="slika on" id="prva" src="slike/d0.webp" alt="Stambena zgrada od opeke sa hrastovim brisolejima, pred zalazak sunca" fetchpriority="high"></picture>
+    <svg id="obrub" aria-hidden="true"><polygon points=""/></svg>
+    <article class="on"><h1>Gradimo zgrade u kojima se ostaje.</h1><p>Skrolujte i pogledajte kako je nastao vaš stan.</p><button class="go" id="kreni">Pogledaj gradnju</button></article>
+    <article><h2>Počinje od zemlje</h2><p>Geomehanika, iskop i temeljna ploča. Dok se ne vidi ništa, uradi se najvažniji deo posla.</p></article>
+    <article><h2>Sprat za tri nedelje</h2><p>Armirani beton, stubovi na šest metara. Zato zidove u stanu možete da pomerate, a zgradu ne.</p></article>
+    <article><h2>Opeka, hrast i staklo</h2><p>Prava opeka umesto fasadne boje, drveni brisoleji koji prave hlad i staklo od poda do plafona ka reci.</p></article>
+    <article><h2>Izaberite svoj stan</h2><div id="spratovi" role="group" aria-label="Spratovi"></div><p id="opis" aria-live="polite"></p><div id="stanovi" role="group" aria-label="Stanovi na spratu"></div><button class="go" id="obidji" type="button"></button></article>
+    <article><h2>Uđite u dnevnu sobu</h2><p>Prevucite prstom ili mišem i osvrnite se po stanu, svih 360 stepeni.</p></article>
+    <article><h2>Kuhinja i trpezarija u jednom potezu</h2><p>Bez pregradnih zidova: sto za osmoro, ostrvo i radna ploča u istom prostoru.</p></article>
+    <article><h2>Terasa sa pogledom na reku</h2><p>Četiri metra dubine, celom širinom zgrade. Dovoljno za garnituru, ležaljke i zelenilo.</p><a class="go" href="#kontakt">Zakažite obilazak</a></article>
+    <nav id="nivoi" aria-label="Faze obilaska"></nav>
+  </div>
+</section>
+
+<style>
+#rad{background:var(--red);color:#fff}
+#rad ol{list-style:none;margin-top:clamp(32px,5vw,64px);display:grid;gap:0}
+#rad li{display:grid;grid-template-columns:minmax(0,15fr) minmax(0,30fr);gap:6px 32px;padding:20px 0;border-top:1px solid #fff6;align-items:center}
+#rad h3{font-size:25px;line-height:1.2}
+#rad li p{font-size:16px;margin-top:4px}
+.traka{position:relative;height:46px;background:#ffffff1f}
+.traka i{position:absolute;inset:0 auto 0 var(--a);width:var(--w);background:#fff;color:var(--ink);font-style:normal;font-weight:600;display:flex;align-items:center;padding-left:10px;white-space:nowrap;font-size:15px}
+@media(max-width:700px){#rad li{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section id="rad" class="band"><div class="in">
+  <h2>Od iskopa do ključa za 22 meseca</h2>
+  <ol id="faze"></ol>
+</div></section>
+
+<style>
+#izbliza h2{max-width:16ch}
+#izbliza .red{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,4vw,56px)}
+#izbliza figure{margin:0}
+#izbliza .okvir{overflow:hidden;aspect-ratio:5/6;background:var(--soft)}
+#izbliza img{width:100%;height:112%;object-fit:cover;display:block}
+#izbliza figcaption{padding-top:12px;font-size:16px}
+#izbliza figcaption b{display:block;font-size:24px}
+#izbliza.band{padding-bottom:0}
+@media(max-width:700px){#izbliza .red{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section id="izbliza" class="band"><div class="in">
+  <h2>Detalji koje dodirujete svaki dan</h2>
+  <div class="red">
+    <figure><div class="okvir"><img src="slike/fasada.webp" loading="lazy" alt="Fasada od opeke, stakla i hrastovih letvi izbliza"></div><figcaption><b>Lođe</b>Hrastove letve prave hlad, staklena ograda čuva pogled.</figcaption></figure>
+    <figure><div class="okvir"><img src="slike/ulaz.webp" loading="lazy" alt="Prizemlje sa lokalima i popločanim trgom u sumrak"></div><figcaption><b>Prizemlje</b>Lokali i popločan trg umesto parkinga ispred ulaza.</figcaption></figure>
+    <figure><div class="okvir"><img src="slike/vrh.webp" loading="lazy" alt="Povučeni poslednji sprat sa terasom i zelenilom"></div><figcaption><b>Poslednji sprat</b>Povučen od ivice, pa terasa ide celom širinom.</figcaption></figure>
+  </div>
+</div></section>
+<style>
+#kvalitet .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px clamp(32px,7vw,110px)}
+#kvalitet dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 24px;padding:18px 0;border-top:2px solid var(--ink)}
+#kvalitet dt{font-size:22px;line-height:1.25}
+#kvalitet .uvod{margin-top:18px;max-width:38ch}
+@media(max-width:760px){#kvalitet .in,#kvalitet dl div{grid-template-columns:minmax(0,1fr)}}
+#kontakt{background:var(--ink);color:#fff}
+#kontakt .in{display:flex;flex-wrap:wrap;gap:36px 80px;justify-content:space-between;align-items:end}
+#kontakt h2{max-width:13ch}
+#kontakt p{margin-top:16px;max-width:40ch}
+#kontakt dl{display:grid;gap:16px;font-size:clamp(21px,2.4vw,30px)}
+#kontakt dt{font-size:15px}
+footer{background:var(--ink);color:#fff;padding:22px max(5vw,20px) 34px;font-size:15px;border-top:1px solid #fff4}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+</style>
+<section id="kvalitet" class="band"><div class="in">
+  <div><h2>Šta ugrađujemo</h2><p class="uvod">Spisak iz ugovora, ne iz brošure. Isto važi za svaki stan u zgradi.</p></div>
+  <dl>
+    <div><dt>Konstrukcija</dt><dd>Armirani beton, noseći raster 6 × 6 metara</dd></div>
+    <div><dt>Fasada</dt><dd>Puna opeka, 15 cm kamene vune, ventilisani sloj</dd></div>
+    <div><dt>Prozori</dt><dd>Aluminijum sa termoprekidom, troslojno staklo</dd></div>
+    <div><dt>Grejanje i hlađenje</dt><dd>Toplotna pumpa, podno grejanje, merač za svaki stan</dd></div>
+    <div><dt>Podovi</dt><dd>Troslojni hrastov parket, 22 dB zvučne izolacije</dd></div>
+    <div><dt>Garaža</dt><dd>Mesto za svaki stan, priprema za punjač</dd></div>
+  </dl>
+</div></section>
+
+<section id="kontakt" class="band"><div class="in">
+  <div><h2>Dođite na gradilište</h2><p>Obilazak traje oko 40 minuta. Vodi vas inženjer koji gradi zgradu, pa pitajte sve.</p></div>
+  <dl><div><dt>Telefon</dt><dd>011 555 01 88</dd></div><div><dt>E-pošta</dt><dd>obilazak@vasstan.example</dd></div><div><dt>Radno vreme</dt><dd>Radnim danima 9–17, subotom 10–14</dd></div></dl>
+</div></section>
+</main>
+<footer><div class="in"><span>Demo sajt. Firma, zgrada i svi podaci su izmišljeni.</span><span>Izrada: <a href="https://nemanja-joksimovic.pages.dev">Nemanja Joksimović</a></span></div></footer>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="ScrollToPlugin.min.js"></script>
+<script src="SplitText.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

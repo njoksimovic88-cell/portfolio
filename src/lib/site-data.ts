@@ -27,6 +27,8 @@ export type PortfolioWork = {
   description: string;
   /** Istaknut rad: prikazuje se prvi, preko cele širine, sa oznakom. */
   featured?: boolean;
+  /** Natpis na istaknutoj kartici; bez njega stoji „Najnoviji projekat“. */
+  badge?: string;
 };
 
 /**
@@ -118,8 +120,23 @@ export const portfolioWorks: PortfolioWork[] = [
     externalHref: "https://rtrans.rs",
     kind: "sajt",
     featured: true,
+    badge: "Sajt klijenta",
     description:
       "Kompletan sajt za prevoz robe sa carinskog terminala, od ideje do objave: tekst i dizajn, srpska i engleska verzija, poziv, WhatsApp i Viber jednim klikom, domen rtrans.rs, hosting na Cloudflare-u i praćenje poseta. Sajt je uživo, a ja ga održavam.",
+  },
+  {
+    title: "Vaš stan – 3D sajt za građevinsku firmu",
+    category: "web",
+    image: "/images/vas-stan.jpg",
+    imageAlt:
+      "Početna strana sajta Vaš stan: stambena zgrada od opeke pred zalazak sunca",
+    previewVideo: "/videos/vas-stan-kartica.mp4",
+    externalHref: "/vas-stan/",
+    kind: "sajt",
+    featured: true,
+    badge: "Novo · demo",
+    description:
+      "Demo za izmišljenu građevinsku firmu: skrolom se zgrada gradi od temelja do fasade, kupac bira sprat i stan, pa ga obilazi iznutra. Fotorealistični renderi, 3D scena i verzija za telefon.",
   },
   {
     title: "Ada Ciganlija iz vazduha",
@@ -329,8 +346,23 @@ export const portfolioWorksEn: PortfolioWork[] = [
     externalHref: "https://rtrans.rs",
     kind: "website",
     featured: true,
+    badge: "Client website",
     description:
       "A complete website for a goods transport company at the customs terminal, from idea to launch: copy and design, Serbian and English versions, one-tap call, WhatsApp and Viber, the rtrans.rs domain, hosting on Cloudflare and visitor tracking. The site is live, and I maintain it.",
+  },
+  {
+    title: "Vaš stan – 3D website for a construction company",
+    category: "web",
+    image: "/images/vas-stan.jpg",
+    imageAlt:
+      "Vaš stan home page: a brick apartment building before sunset",
+    previewVideo: "/videos/vas-stan-kartica.mp4",
+    externalHref: "/vas-stan/",
+    kind: "website",
+    featured: true,
+    badge: "New · demo",
+    description:
+      "A demo for an invented construction company: scrolling builds the block from foundation to facade, then buyers pick a floor and an apartment and walk through it. Photorealistic renders, a 3D scene and a phone version. The demo is in Serbian.",
   },
   {
     title: "Ada Ciganlija from above",

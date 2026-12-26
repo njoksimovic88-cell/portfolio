@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Samostalan demo sajt, nije deo Next.js koda.
+    "public/vas-stan/**",
   ]),
 ]);
 
